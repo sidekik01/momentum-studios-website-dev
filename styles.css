@@ -1,5 +1,6 @@
 @import "@fontsource/knewave/latin-400.css";
 @import "@fontsource/yellowtail/latin-400.css";
+@import "@fontsource/caveat/latin-500.css";
 @import "@fontsource/dm-mono/latin-400.css";
 @import "@fontsource/dm-mono/latin-500.css";
 
@@ -3262,7 +3263,7 @@ body:has(dialog[open]) {
     100% 30px;
   background-blend-mode: multiply;
   border-left: 6px solid #d7cda8;
-  color: #183d5e;
+  color: #41423c;
   box-shadow:
     4px 7px 4px #081f4066,
     inset -1px 0 0 #beb18a;
@@ -3295,7 +3296,7 @@ body:has(dialog[open]) {
   filter: drop-shadow(0 1px 1px #132a3e77);
 }
 .notepad-heading {
-  font: 31px/1.15 var(--brush);
+  font: 31px/1.15 "Caveat", cursive;
   margin: 0 0 18px;
 }
 .notepad-email,
@@ -3303,7 +3304,7 @@ body:has(dialog[open]) {
   display: block;
   width: fit-content;
   max-width: 100%;
-  font: clamp(18px, 2vw, 28px)/1.3 var(--brush);
+  font: clamp(18px, 2vw, 28px)/1.3 "Caveat", cursive;
   text-decoration: none;
   overflow-wrap: anywhere;
 }
@@ -3315,11 +3316,11 @@ body:has(dialog[open]) {
   letter-spacing: 0.02em;
 }
 .notepad-location {
-  font: 25px/1.18 var(--brush);
+  font: 25px/1.18 "Caveat", cursive;
   margin: 0 0 18px;
 }
 .notepad-signoff {
-  font: 21px var(--brush);
+  font: 21px "Caveat", cursive;
   display: block;
   text-align: right;
 }
@@ -3792,8 +3793,8 @@ body:has(dialog[open]) {
     margin: -15px 0 -5px;
   }
   .payphone img {
-    width: 80%;
-    max-width: 280px;
+    width: 120%;
+    max-width: 440px;
   }
   .contact-notepad {
     margin: 10px 0 6px;
@@ -3827,3 +3828,43 @@ body:has(dialog[open]) {
     top: 105px;
   }
 }
+
+/* Pencil rests above the writing, with a sharpened cedar tip and metal ferrule. */
+.notepad-pencil {
+  position: absolute;
+  top: -9px;
+  right: 7px;
+  width: 64%;
+  max-width: 235px;
+  height: 10px;
+  transform: rotate(-9deg);
+  transform-origin: right center;
+  background: linear-gradient(0deg, #9b6319 0 16%, #edb732 18% 44%, #ffdc69 46% 65%, #d59520 68%);
+  border-radius: 0 2px 2px 0;
+  box-shadow: 1px 5px 3px #40301a66;
+  pointer-events: none;
+  z-index: 2;
+}
+.notepad-pencil::before {
+  content: "";
+  position: absolute;
+  left: -24px;
+  width: 24px;
+  height: 10px;
+  background: linear-gradient(90deg, #33332e 0 24%, #c7945c 25% 48%, #ebc897 52% 76%, #ba8552);
+  clip-path: polygon(0 50%, 100% 0, 100% 100%);
+}
+.notepad-pencil::after {
+  content: "";
+  position: absolute;
+  right: -18px;
+  width: 29px;
+  height: 10px;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(90deg, #9b9e95 0 5%, #e5e3d8 6% 14%, #858b85 15% 20%, #d9ddd2 21% 33%, #969e94 34% 38%, #c17c73 40%), linear-gradient(#e9a49c, #ab6d63);
+  box-shadow: 1px 4px 3px #40301a44;
+}
+.contact-notepad .notepad-heading { transform: rotate(-1.5deg); }
+.contact-notepad .notepad-phone { transform: rotate(0.7deg); }
+.contact-notepad .notepad-location { transform: rotate(-0.6deg); }
+.contact-notepad .notepad-signoff { transform: rotate(1deg); }
