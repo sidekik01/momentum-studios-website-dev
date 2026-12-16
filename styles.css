@@ -3982,3 +3982,14 @@ body:has(dialog[open]) {
   margin-left: 0.35em;
   top: 0.3em;
 }
+
+/* The right-hand window notice is a square sheet of fluorescent stock. */
+.right-poster {
+  left: 69%;
+  top: 49%;
+  width: 15%;
+  height: auto;
+  aspect-ratio: 1;
+}
+.right-poster strong { font-size: 1.45cqw; }
+.right-poster .poster-bottom { font-size: 0.45cqw; }
