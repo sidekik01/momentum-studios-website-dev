@@ -3982,17 +3982,3 @@ body:has(dialog[open]) {
   margin-left: 0.35em;
   top: 0.3em;
 }
-
-/* Both the wordmark and trademark share the enamel sign's charcoal ink. */
-.painted-sign { filter: none; }
-.painted-sign > img { filter: brightness(0) invert(0.14); opacity: 0.95; }
-.storefront-trademark { color: #242424; opacity: 0.95; }
-.painted-sign::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: url("/environment/poster-paper.webp") center / cover;
-  mix-blend-mode: screen;
-  opacity: 0.13;
-}
