@@ -30,11 +30,11 @@ Vite explicitly builds `/` and `/services.html`. All images and fonts are self-h
 
 ## Entrance
 
-The front elevation has a doorway cutout. Two separate glass doors hinge inward while the camera travels in CSS perspective. The room is a rear plane 900px behind the facade, with independent floor/side layers and foreground products. Window posters use an original photographic paper material, translucent torn tape, slight print wear and separately masked glass reflections. They remain live HTML and sit within each pane; the glass does not duplicate the original background poster lettering. No exterior/interior crossfade. Scroll reverses the motion; “Come on in” follows the same path. Wheel, touch or navigation keys interrupt the guided entry. Header links and “Skip the entrance” bypass it. Reduced-motion uses a short static storefront and normal anchor navigation.
+The front elevation has a doorway cutout. Two separate glass doors hinge inward while the camera travels in CSS perspective. The room is a rear plane 1035px behind the facade, with independent floor/side layers and foreground products. Window posters use an original photographic paper material, translucent torn tape, slight print wear and separately masked glass reflections. They remain live HTML and sit within each pane; the glass does not duplicate the original background poster lettering. No exterior/interior crossfade. Scroll reverses the motion; “Come on in” follows the same path. Wheel, touch or navigation keys interrupt the guided entry. Header links and “Skip the entrance” bypass it. Reduced-motion uses a short static storefront and normal anchor navigation.
 
 ## Counter and televisions
 
-The interior now has a wide photographed foreground counter, larger material-rich service packages and accurate contact shadows. Counter packages open the same service dialogs as the aisle. Phones use a horizontal counter browse so all seven remain reachable at a legible size. The camera arrives before the pinned section ends to allow time to interact. Transparent camera layers do not intercept the rear-plane controls; offscreen counter controls are inert.
+The counter is staged in the middle distance, leaving the checkerboard floor and side aisles visible. Its seven material-rich service packages remain together in one row on both desktop and mobile. Counter packages open the same service dialogs as the aisle. There is no phone carousel. The shared scene canvas is measured against its native 1672:941 aspect ratio; the rear plane arrives at z=0 without an extra crop. Portrait screens frame the landscape shop proportionally rather than stretching it to fill the viewport, with the studio headline and interaction hint outside the image. The camera arrives before the pinned section ends to allow time to interact. Transparent camera layers do not intercept the rear-plane controls; offscreen counter controls are inert.
 
 The large CRT replaces the former yellow welcome sign. Its glass contains a native video element and branded standby screen; the photographed cabinet, speaker, dials and mounting hardware remain in the environment. When the approved clip is supplied, put it in the site and set `featureVideo` in `src/studio-media.json` to its actual URL. The clip is muted, looping and inline, with native playback controls; it pauses when leaving the scene or browser tab. Reduced-motion users are not auto-played the clip. The video is letterboxed as needed to retain its own aspect ratio inside the CRT.
 
@@ -61,7 +61,7 @@ For an existing system Chromium:
 PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium npm test
 ```
 
-Tests build and serve the actual production bundle on port 4175. They cover both routes at four widths, assets, anchors, all seven product dialogs, Escape/focus restoration, inquiry validation/encoding, stale-draft invalidation, reversible 3D entry, reduced motion, the no-JavaScript service menu, all seven foreground counter actions, mobile counter browsing, CRT standby/effects controls and WCAG A/AA checks with axe.
+Tests build and serve the actual production bundle on port 4175. They cover both routes at four widths, assets, anchors, all seven product dialogs, Escape/focus restoration, inquiry validation/encoding, stale-draft invalidation, reversible 3D entry, reduced motion, the no-JavaScript service menu, all seven counter actions, a five-size geometry check proving the full row stays visible without distortion, mobile taps without swiping, CRT standby/effects controls and WCAG A/AA checks with axe.
 
 ## Deployment
 

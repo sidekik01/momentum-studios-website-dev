@@ -16,7 +16,7 @@ const clamp = (value, min = 0, max = 1) => Math.max(min, Math.min(max, value));
 const smoothstep = (value) => value * value * (3 - 2 * value);
 
 // The camera travels through an opening in the facade. The doors hinge in 3D;
-// the room lives 900px behind the exterior, rather than being cross-faded in.
+// the room lives 1035px behind the exterior, rather than being cross-faded in.
 function renderEntrance() {
   entranceFrame = 0;
   if (!entrance || !camera) return;
@@ -32,6 +32,7 @@ function renderEntrance() {
     scrollY < entranceTop + entrance.offsetHeight - innerHeight * 0.25;
   if (room && room.inert !== !counterIsVisible) room.inert = !counterIsVisible;
   if (sceneEffectsToggle) sceneEffectsToggle.hidden = !counterIsVisible;
+  entrance.dataset.inside = String(counterIsVisible);
   updateSceneVideoVisibility(counterIsVisible);
   camera.style.setProperty("--camera-z", `${travel.toFixed(2)}px`);
   camera.style.setProperty(
@@ -57,6 +58,13 @@ function scheduleEntrance() {
 }
 function measureEntrance() {
   if (!entrance) return;
+  const stage = document.querySelector(".entrance-sticky");
+  const viewport = document.querySelector(".store-viewport");
+  const aspect = 1672 / 941;
+  const fittedWidth = Math.min(stage.clientWidth, stage.clientHeight * aspect);
+  viewport.style.width = `${fittedWidth}px`;
+  viewport.style.height = `${fittedWidth / aspect}px`;
+  entrance.style.setProperty("--scene-height", `${fittedWidth / aspect}px`);
   entranceTop =
     entrance.offsetTop - document.querySelector(".site-header").offsetHeight;
   entranceTravel = Math.max(

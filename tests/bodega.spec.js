@@ -278,9 +278,67 @@ test("foreground counter products open services and CRTs are ready without a fak
   expect(result.violations).toEqual([]);
 });
 
-test("the phone counter can reveal every package without clipping the page", async ({
+test("the complete room and seven-product row retain their proportions at every size", async ({
   page,
 }) => {
+  for (const [width, height] of [
+    [320, 740],
+    [390, 844],
+    [768, 1024],
+    [1440, 960],
+    [844, 390],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    await page.evaluate(() => {
+      document.documentElement.style.scrollBehavior = "auto";
+      const entrance = document.querySelector(".entrance"),
+        sticky = document.querySelector(".entrance-sticky");
+      scrollTo(0, (entrance.offsetHeight - sticky.offsetHeight) * 0.9);
+    });
+    await expect(page.locator(".room-plane")).not.toHaveAttribute("inert");
+    const geometry = await page.evaluate(() => {
+      const viewport = document
+        .querySelector(".store-viewport")
+        .getBoundingClientRect();
+      const room = document
+        .querySelector(".room-plane")
+        .getBoundingClientRect();
+      const products = [
+        ...document.querySelectorAll("[data-room-product]"),
+      ].map((el) => {
+        const rect = el.getBoundingClientRect();
+        return {
+          left: rect.left,
+          right: rect.right,
+          bottom: rect.bottom,
+          visible: rect.width > 0 && rect.height > 0,
+        };
+      });
+      return {
+        aspect: viewport.width / viewport.height,
+        roomAspect: room.width / room.height,
+        products,
+        overflow: getComputedStyle(document.querySelector(".room-stock"))
+          .overflowX,
+        width: innerWidth,
+      };
+    });
+    expect(geometry.aspect).toBeCloseTo(1672 / 941, 3);
+    expect(geometry.roomAspect).toBeCloseTo(1672 / 941, 3);
+    expect(geometry.products).toHaveLength(7);
+    expect(geometry.overflow).toBe("visible");
+    for (const product of geometry.products) {
+      expect(product.visible).toBe(true);
+      expect(product.left).toBeGreaterThanOrEqual(0);
+      expect(product.right).toBeLessThanOrEqual(geometry.width);
+    }
+    const bottoms = geometry.products.map((product) => product.bottom);
+    expect(Math.max(...bottoms) - Math.min(...bottoms)).toBeLessThan(1);
+  }
+});
+
+test("every mobile counter product opens without swiping", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await page.evaluate(() => {
@@ -290,14 +348,20 @@ test("the phone counter can reveal every package without clipping the page", asy
     scrollTo(0, (entrance.offsetHeight - sticky.offsetHeight) * 0.9);
   });
   await expect(page.locator(".room-plane")).not.toHaveAttribute("inert");
-  for (const id of ["motion", "blend"]) {
+  for (const id of [
+    "motion",
+    "crunch",
+    "frames",
+    "social",
+    "heat",
+    "sites",
+    "blend",
+  ]) {
     await page.locator(`[data-room-product="${id}"]`).click();
     await expect(page.getByRole("dialog")).toBeVisible();
     await page.keyboard.press("Escape");
   }
   expect(
-    await page.evaluate(
-      () => document.documentElement.scrollWidth <= innerWidth,
-    ),
-  ).toBe(true);
+    await page.locator(".room-stock").evaluate((el) => el.scrollLeft),
+  ).toBe(0);
 });
