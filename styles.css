@@ -3969,46 +3969,9 @@ body:has(dialog[open]) {
   letter-spacing: 0;
 }
 .right-poster strong { font-size: 1.9cqw; line-height: 1.12; }
-.mobile-door-poster, .mobile-door-original { display: none; }
+.mobile-door-original { display: none; }
 @media (max-width: 700px) and (orientation: portrait) {
   /* Visible inside the central crop, attached to the actual hinged glass. */
-  .mobile-door-poster {
-    display: block;
-    position: absolute;
-    top: 5%;
-    left: 7%;
-    width: 181%;
-    padding: 10% 8%;
-    border: 2px solid #173c9388;
-    outline: 5px solid #a5e426;
-    background: #a5e426 url("/environment/poster-paper.webp") center / cover;
-    background-blend-mode: multiply;
-    color: #143baf;
-    text-align: center;
-    transform: rotate(-2deg);
-    box-shadow: 1px 2px 3px #0008;
-  }
-  .mobile-door-poster::before, .mobile-door-poster::after {
-    content: "";
-    position: absolute;
-    top: -9px;
-    width: 25px;
-    height: 13px;
-    background: #e8d5a785;
-    transform: rotate(7deg);
-  }
-  .mobile-door-poster::before { left: 6%; }
-  .mobile-door-poster::after { right: 6%; transform: rotate(-9deg); }
-  .mobile-door-poster strong {
-    display: block;
-    font: 1.65cqw/1.13 var(--display);
-  }
-  .mobile-door-poster > span {
-    display: block;
-    margin-top: 0.5em;
-    font: 1.05cqw/1.15 var(--brush);
-    color: #a32921;
-  }
   .door-sticker { top: 47%; font-size: 1.25cqw; padding: 8% 3%; }
   .door-hours { display: none; }
   .mobile-door-original {
