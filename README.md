@@ -75,3 +75,6 @@ The redesign is isolated on `design/momentum-bodega`; `main` retains the previou
 
 
 Aisle 02 uses an original photographic vintage ATM cabinet with a separate HTML portfolio screen. Set `portfolioVideo` in `src/studio-media.json` to supplied client-work footage to reveal native video controls. With no footage configured, the screen shows an explicit portfolio-on-request standby; no sample client work is generated. Clean Sites is represented by a realistic trigger spray bottle in the shared product sheet. The mobile footer stacks the back link, location, copyright, then logo.
+
+
+Aisle 02 now returns to a photographic store interior. Independent shelf, backdrop and ATM planes create a reversible scroll-controlled approach, ending on the complete ATM and its hanging paper note on mobile and desktop. A skip link jumps to the usable display; keyboard focus also brings the machine forward. Reduced motion and no-JavaScript browsing show the full-size ATM directly without a long pinned journey.

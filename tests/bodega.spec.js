@@ -503,3 +503,36 @@ test("portrait mobile storefront and interior fill the hero without letterboxing
     expect(ratio).toBeCloseTo(1672 / 941, 2);
   }
 });
+
+test('Aisle 02 approaches a full ATM on mobile and desktop, reverses, and can be skipped', async ({ page }) => {
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    const move = async progress => {
+      await page.evaluate(progress => {
+        document.documentElement.style.scrollBehavior = 'auto';
+        const journey = document.querySelector('.aisle-journey');
+        const stage = document.querySelector('.aisle-stage');
+        const header = document.querySelector('.site-header');
+        scrollTo(0, journey.getBoundingClientRect().top + scrollY - header.offsetHeight + (journey.offsetHeight - stage.offsetHeight) * progress);
+      }, progress);
+      await page.waitForTimeout(100);
+    };
+    await move(0);
+    const distantHeight = await page.locator('#atm-display').evaluate(el => el.getBoundingClientRect().height);
+    await move(.9);
+    await expect(page.locator('.aisle-journey')).toHaveAttribute('data-arrived', 'true');
+    const height = await page.locator('#atm-display').evaluate(el => el.getBoundingClientRect().height);
+    expect(height).toBeGreaterThan(distantHeight * 1.5);
+    await expect(page.locator('#atm-display .inventory-note')).toBeVisible();
+    await move(0);
+    await expect(page.locator('.aisle-journey')).toHaveAttribute('data-arrived', 'false');
+    await page.locator('.aisle-skip').click();
+    await expect(page.locator('.aisle-journey')).toHaveAttribute('data-arrived', 'true');
+    await expect(page.locator('#atm-display .inventory-note a')).toBeFocused();
+  }
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/#work');
+  await expect(page.locator('.aisle-journey')).toHaveAttribute('data-arrived', 'true');
+  await expect(page.locator('.aisle-skip')).toBeHidden();
+});
