@@ -74,14 +74,13 @@ function measureEntrance() {
   const stage = document.querySelector(".entrance-sticky");
   const viewport = document.querySelector(".store-viewport");
   const aspect = 1672 / 941;
-  const fittedWidth = Math.min(stage.clientWidth, stage.clientHeight * aspect);
+  const fittedWidth = Math.max(stage.clientWidth, stage.clientHeight * aspect);
   sceneCoverWidth = Math.max(stage.clientWidth, stage.clientHeight * aspect);
   portraitEntrance = stage.clientWidth <= 700 && stage.clientHeight > stage.clientWidth;
   viewport.style.width = `${fittedWidth}px`;
   viewport.style.height = `${fittedWidth / aspect}px`;
   entrance.style.setProperty("--scene-height", `${fittedWidth / aspect}px`);
-  entranceTop =
-    entrance.offsetTop - document.querySelector(".site-header").offsetHeight;
+  entranceTop = entrance.offsetTop;
   entranceTravel = Math.max(
     1,
     entrance.offsetHeight -

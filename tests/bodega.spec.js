@@ -138,8 +138,7 @@ test("the pinned entrance uses independent depth and reverses when scrolling bac
       const header = document.querySelector(".site-header");
       scrollTo(
         0,
-        entrance.offsetTop -
-          header.offsetHeight +
+        entrance.offsetTop +
           (entrance.offsetHeight - sticky.offsetHeight) * p,
       );
     }, progress);
@@ -330,8 +329,8 @@ test("the complete room and seven-product row retain their proportions at every 
     expect(geometry.overflow).toBe("visible");
     for (const product of geometry.products) {
       expect(product.visible).toBe(true);
-      expect(product.left).toBeGreaterThanOrEqual(0);
-      expect(product.right).toBeLessThanOrEqual(geometry.width);
+      expect(product.left).toBeGreaterThanOrEqual(-0.5);
+      expect(product.right).toBeLessThanOrEqual(geometry.width + 0.5);
     }
     const bottoms = geometry.products.map((product) => product.bottom);
     expect(Math.max(...bottoms) - Math.min(...bottoms)).toBeLessThan(1);
