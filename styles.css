@@ -4017,3 +4017,19 @@ body:has(dialog[open]) {
     margin: 0;
   }
 }
+/* Sit the trademark on the baseline immediately after the final S. */
+.painted-sign .storefront-trademark {
+  position: absolute;
+  top: auto;
+  bottom: 11%;
+  right: 0;
+  margin: 0;
+  transform: none;
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .painted-sign .storefront-trademark {
+    top: auto;
+    bottom: 10%;
+    right: 15.5%;
+  }
+}
