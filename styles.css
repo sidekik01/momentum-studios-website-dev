@@ -3945,3 +3945,91 @@ body:has(dialog[open]) {
   /* Keep the horizontal identity inside the phone's visible sign area. */
   .painted-sign { left: 50%; width: min(80%, 88vw); transform: translateX(-50%); }
 }
+
+/* Proprietary bodega lettering: fluorescent paper, blue ink, red pencil line. */
+.storefront-trademark {
+  align-self: center;
+  margin-left: 0.25em;
+  font: 700 clamp(6px, 1.1cqw, 18px)/1 Arial, sans-serif;
+  color: #ad2b23;
+}
+.painted-sign > img { min-width: 0; width: calc(100% - 1.6cqw); }
+.headline-poster {
+  --paper-color: #a5e426;
+  color: #143baf;
+}
+.headline-poster h1 { font-size: 2.15cqw; line-height: 1.08; }
+.headline-poster em { font-family: var(--display); font-size: 1em; text-transform: none; }
+.headline-poster .poster-bottom {
+  display: block;
+  max-width: 95%;
+  margin: 0.3em auto 0;
+  color: #a32921;
+  font: 0.85cqw/1.15 var(--brush);
+  letter-spacing: 0;
+}
+.right-poster strong { font-size: 1.9cqw; line-height: 1.12; }
+.mobile-door-poster, .mobile-door-original { display: none; }
+@media (max-width: 700px) and (orientation: portrait) {
+  /* Visible inside the central crop, attached to the actual hinged glass. */
+  .mobile-door-poster {
+    display: block;
+    position: absolute;
+    top: 5%;
+    left: 7%;
+    width: 181%;
+    padding: 10% 8%;
+    border: 2px solid #173c9388;
+    outline: 5px solid #a5e426;
+    background: #a5e426 url("/environment/poster-paper.webp") center / cover;
+    background-blend-mode: multiply;
+    color: #143baf;
+    text-align: center;
+    transform: rotate(-2deg);
+    box-shadow: 1px 2px 3px #0008;
+  }
+  .mobile-door-poster::before, .mobile-door-poster::after {
+    content: "";
+    position: absolute;
+    top: -9px;
+    width: 25px;
+    height: 13px;
+    background: #e8d5a785;
+    transform: rotate(7deg);
+  }
+  .mobile-door-poster::before { left: 6%; }
+  .mobile-door-poster::after { right: 6%; transform: rotate(-9deg); }
+  .mobile-door-poster strong {
+    display: block;
+    font: 1.65cqw/1.13 var(--display);
+  }
+  .mobile-door-poster > span {
+    display: block;
+    margin-top: 0.5em;
+    font: 1.05cqw/1.15 var(--brush);
+    color: #a32921;
+  }
+  .door-sticker { top: 47%; font-size: 1.25cqw; padding: 8% 3%; }
+  .door-hours { display: none; }
+  .mobile-door-original {
+    display: block;
+    position: absolute;
+    top: 48%;
+    left: 15%;
+    width: 75%;
+    padding: 8% 4%;
+    background: #df7896 url("/environment/poster-paper.webp") center / cover;
+    background-blend-mode: multiply;
+    color: #183882;
+    transform: rotate(2deg);
+    font: 0.85cqw/1.2 var(--display);
+    text-align: center;
+    box-shadow: 1px 2px 2px #0006;
+  }
+  .storefront-trademark { font-size: 10px; }
+}
+.storefront-trademark { transform: translateY(-0.8em); }
+@media (max-width: 700px) and (orientation: portrait) {
+  .entrance-invite { bottom: 12%; }
+  .mobile-scene-subtitle { bottom: 4%; }
+}
