@@ -7,6 +7,11 @@ const camera = document.querySelector(".store-camera");
 const room = document.querySelector(".room-plane");
 const sceneEffectsToggle = document.querySelector(".scene-effects-toggle");
 const featureVideo = document.querySelector(".feature-video");
+const phoneBooth = document.querySelector(".phone-booth");
+const boothInterior = document.querySelector(".booth-interior");
+let boothManuallyOpened = false;
+let boothLatchedOpen = false;
+let boothFrame = 0;
 let sceneVideoIsVisible = false;
 let entranceFrame = 0;
 let entranceTop = 0;
@@ -231,7 +236,12 @@ dialog?.addEventListener("click", (event) => {
 dialog?.addEventListener("close", () =>
   lastProductTrigger?.focus({ preventScroll: true }),
 );
-dialog?.querySelector(".dialog-inquire").addEventListener("click", () => {
+dialog?.querySelector(".dialog-inquire").addEventListener("click", (event) => {
+  if (phoneBooth) {
+    event.preventDefault();
+    history.replaceState(null, "", "#contact");
+  }
+  revealContactBooth();
   const selected = document.querySelectorAll('input[name="services"]');
   selected.forEach((input) => {
     if (input.value === activeService?.service) input.checked = true;
@@ -240,6 +250,11 @@ dialog?.querySelector(".dialog-inquire").addEventListener("click", () => {
   requestAnimationFrame(() => {
     const name = document.querySelector('input[name="name"]');
     name?.focus({ preventScroll: true });
+    if (phoneBooth)
+      document.querySelector(".booth-form")?.scrollIntoView({
+        behavior: motionPreference.matches ? "instant" : "smooth",
+        block: "start",
+      });
   });
 });
 
@@ -382,3 +397,62 @@ sceneEffectsToggle?.addEventListener("click", () => {
     : "TV EFFECTS: OFF";
   room?.classList.toggle("tv-effects-paused", !enabled);
 });
+
+// The booth opens as it enters view, then stays open while the inquiry is used.
+// No-JS markup is already open; reduced-motion and direct contact links skip it.
+function renderPhoneBooth() {
+  boothFrame = 0;
+  if (!phoneBooth || !boothInterior) return;
+  const top = phoneBooth.getBoundingClientRect().top;
+  const progress =
+    boothManuallyOpened || boothLatchedOpen || motionPreference.matches
+      ? 1
+      : clamp((innerHeight * 0.82 - top) / (innerHeight * 0.48));
+  if (progress >= 0.98) boothLatchedOpen = true;
+  const open = progress >= 0.9;
+  phoneBooth.style.setProperty("--booth-open", progress.toFixed(4));
+  phoneBooth.dataset.open = String(open);
+  boothInterior.inert = !open;
+  phoneBooth
+    .querySelector(".booth-open")
+    .setAttribute("aria-expanded", String(open));
+}
+function schedulePhoneBooth() {
+  if (!boothFrame) boothFrame = requestAnimationFrame(renderPhoneBooth);
+}
+function revealContactBooth() {
+  if (!phoneBooth) return;
+  boothManuallyOpened = true;
+  renderPhoneBooth();
+}
+if (phoneBooth) {
+  phoneBooth.dataset.enhanced = "true";
+  phoneBooth.querySelector(".booth-open").addEventListener("click", () => {
+    revealContactBooth();
+    requestAnimationFrame(() =>
+      phoneBooth.querySelector('input[name="name"]')?.focus(),
+    );
+  });
+  phoneBooth.addEventListener("focusin", (event) => {
+    if (event.target.closest(".booth-interior")) revealContactBooth();
+  });
+  addEventListener("scroll", schedulePhoneBooth, { passive: true });
+  addEventListener("resize", schedulePhoneBooth, { passive: true });
+  addEventListener("hashchange", () => {
+    if (location.hash === "#contact") revealContactBooth();
+  });
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("a[href]");
+    if (!link) return;
+    const target = new URL(link.href, location.href);
+    if (
+      target.origin === location.origin &&
+      target.pathname === location.pathname &&
+      target.hash === "#contact"
+    )
+      revealContactBooth();
+  });
+  motionPreference.addEventListener("change", renderPhoneBooth);
+  if (location.hash === "#contact") revealContactBooth();
+  else renderPhoneBooth();
+}

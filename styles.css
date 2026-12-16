@@ -3092,3 +3092,738 @@ body:has(dialog[open]) {
   overflow: hidden;
   flex-shrink: 0;
 }
+/* The direct line: an old cobalt-blue phone booth, opening to the same form. */
+.phone-contact {
+  --booth-blue: #174b82;
+  --booth-deep: #0d2a49;
+  padding: 65px 5% 80px;
+  background: #101f2b;
+  color: var(--paper);
+  border-top: 10px solid #355b79;
+  position: relative;
+  overflow: hidden;
+}
+.phone-contact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/environment/booth-blue-metal.webp") center/700px 700px;
+  opacity: 0.12;
+  pointer-events: none;
+}
+.phone-contact-caption {
+  position: relative;
+  max-width: 1230px;
+  margin: 0 auto 28px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  font: 9px/1.6 var(--mono);
+  letter-spacing: 0.07em;
+  color: #c7d6db;
+}
+.phone-booth {
+  --booth-open: 1;
+  position: relative;
+  max-width: 1230px;
+  margin: auto;
+  padding: 17px 18px 0;
+  background: #174b82 url("/environment/booth-blue-metal.webp") center/550px
+    550px;
+  border: 2px solid #102e4e;
+  box-shadow:
+    inset 2px 1px 0 #7295ab99,
+    inset -5px 0 0 #0a294e,
+    8px 12px 24px #030c1466;
+  border-radius: 6px 6px 2px 2px;
+}
+.booth-sign {
+  height: 108px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  position: relative;
+  padding: 16px 30px;
+  background: #e9e7d2 url("/environment/poster-paper.webp") center/cover;
+  background-blend-mode: multiply;
+  color: #173d67;
+  border: 7px solid #12375f;
+  box-shadow:
+    0 2px 0 #829aae77,
+    inset 0 0 20px #a7af9699,
+    0 0 18px #d6dfba22;
+}
+.booth-sign > svg {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+}
+.booth-sign > span {
+  font:
+    700 clamp(22px, 3.3vw, 48px)/1 Arial,
+    Helvetica,
+    sans-serif;
+  letter-spacing: 0.09em;
+}
+.booth-sign > img {
+  width: 190px;
+  height: auto;
+  margin-left: auto;
+  filter: brightness(0) saturate(100%) invert(20%) sepia(29%) saturate(1261%)
+    hue-rotate(168deg) brightness(90%) contrast(95%);
+}
+.booth-doorway {
+  position: relative;
+  perspective: 1800px;
+  perspective-origin: 50% 30%;
+  margin-top: 13px;
+  border: 5px solid #0b2440;
+  box-shadow: inset 0 0 0 1px #5f8ca7;
+  isolation: isolate;
+}
+.booth-interior {
+  background: #174775 url("/environment/booth-blue-metal.webp") center/700px
+    700px;
+  padding: 48px 5% 55px;
+  box-shadow:
+    inset 25px 0 30px #021a3444,
+    inset -25px 0 30px #021a3455;
+  position: relative;
+}
+.booth-interior::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 48%,
+    #092d4e55 48.1%,
+    #7b9db733 48.3%,
+    transparent 48.5%
+  );
+}
+.booth-copy {
+  position: relative;
+  margin: 0 0 35px;
+  text-align: center;
+}
+.booth-copy .eyebrow {
+  font-size: 9px;
+  color: #d4e0df;
+}
+.booth-copy h2 {
+  font: clamp(32px, 4.1vw, 60px)/1.15 var(--display);
+  text-transform: uppercase;
+  margin: 18px 0 0;
+  color: #f5efd7;
+}
+.booth-copy h2 span {
+  font: 1.12em/1.25 var(--brush);
+  text-transform: none;
+  color: #f2d44e;
+}
+.booth-columns {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: start;
+  gap: 8%;
+  position: relative;
+}
+.phone-wall {
+  min-width: 0;
+}
+.payphone {
+  margin: -20px 0 -30px;
+  position: relative;
+  width: 100%;
+}
+.payphone img {
+  display: block;
+  width: 130%;
+  max-width: none;
+  height: auto;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  filter: drop-shadow(7px 9px 6px #02172e88);
+}
+.contact-notepad {
+  position: relative;
+  margin: 0 0 0 3%;
+  padding: 38px 20px 23px 29px;
+  background-color: #f0e6be;
+  background-image:
+    url("/environment/poster-paper.webp"),
+    repeating-linear-gradient(0deg, transparent 0 28px, #58768944 29px 30px);
+  background-size:
+    100% 100%,
+    100% 30px;
+  background-blend-mode: multiply;
+  border-left: 6px solid #d7cda8;
+  color: #183d5e;
+  box-shadow:
+    4px 7px 4px #081f4066,
+    inset -1px 0 0 #beb18a;
+  transform: rotate(-3deg);
+}
+.contact-notepad::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 19px;
+  width: 1px;
+  background: #bc62514d;
+  pointer-events: none;
+}
+.notepad-binding {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: -7px;
+  height: 19px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 9px,
+    #323e4344 10px,
+    #d9dddd 11px 13px,
+    #1a2c3e 14px 16px,
+    transparent 17px 22px
+  );
+  filter: drop-shadow(0 1px 1px #132a3e77);
+}
+.notepad-heading {
+  font: 31px/1.15 var(--brush);
+  margin: 0 0 18px;
+}
+.notepad-email,
+.notepad-phone {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  font: clamp(18px, 2vw, 28px)/1.3 var(--brush);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.notepad-email {
+  border-bottom: 1px solid #204a7655;
+}
+.notepad-phone {
+  margin: 12px 0 16px;
+  letter-spacing: 0.02em;
+}
+.notepad-location {
+  font: 25px/1.18 var(--brush);
+  margin: 0 0 18px;
+}
+.notepad-signoff {
+  font: 21px var(--brush);
+  display: block;
+  text-align: right;
+}
+.booth-form {
+  margin: 15px 0 0;
+  transform: rotate(0.6deg);
+  padding: 38px 30px 30px;
+  background: #f4edcf url("/environment/poster-paper.webp") center/cover;
+  background-blend-mode: multiply;
+  box-shadow: 6px 9px 11px #031b3b99;
+  border: 1px solid #bfb899;
+}
+.booth-form::before {
+  top: -13px;
+  bottom: auto;
+  left: 35%;
+  width: 30%;
+  height: 24px;
+  background: linear-gradient(
+    90deg,
+    #536171,
+    #e1e2dc 15%,
+    #8999a4 50%,
+    #d9dcd7 83%,
+    #4a5d6e
+  );
+  border: 2px solid #4a5f73;
+  border-radius: 3px;
+  box-shadow: 0 2px 2px #021e4077;
+  transform: rotate(-0.3deg);
+}
+.booth-form::after {
+  display: none;
+}
+.booth-form-heading {
+  text-align: center;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px dashed #7a7d68;
+}
+.booth-form-heading p {
+  font: 12px var(--mono);
+  letter-spacing: 0.07em;
+  margin: 0 0 9px;
+}
+.booth-form-heading span {
+  font: 7px/1.5 var(--mono);
+}
+.booth-form .receipt-total {
+  font-size: 8px;
+}
+.booth-form .form-field input,
+.booth-form .form-field textarea {
+  font-size: 12px;
+}
+.booth-form .service-check {
+  font-size: 11px;
+}
+.booth-form-signoff {
+  text-align: center;
+  font: 7px/1.6 var(--mono);
+  margin: 25px 0 0;
+}
+.booth-threshold {
+  height: 30px;
+  margin: 0 -7px;
+  background: repeating-linear-gradient(
+    0deg,
+    #3b4855 0 2px,
+    #7b8992 3px 4px,
+    #adb6b7 5px 6px
+  );
+  border: 4px solid #173454;
+  border-bottom-width: 8px;
+  box-shadow: 0 8px 0 #081a2a;
+}
+.booth-doors {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+.phone-booth[data-enhanced="true"] .booth-doors {
+  display: block;
+}
+.booth-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  border: 12px solid #134276;
+  background: transparent;
+  transform-style: preserve-3d;
+  box-shadow:
+    inset 0 0 0 2px #030e22,
+    0 0 0 1px #95afc133;
+  transition: transform 850ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.booth-door::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    #719aa155,
+    transparent 20%,
+    #e4e8da44 21%,
+    transparent 30%,
+    #143e6688 60%,
+    #d9e0cb33 62%,
+    #0c2d4a88 100%
+  );
+  backdrop-filter: blur(6px) saturate(0.65);
+  box-shadow: inset 0 0 70px #00172c55;
+}
+.booth-door::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 12%;
+  background: #164c82 url("/environment/booth-blue-metal.webp") center/400px
+    400px;
+  border-top: 9px solid #143c66;
+  box-shadow: inset 0 -4px 0 #092440;
+}
+.booth-door-left {
+  left: 0;
+  transform-origin: left center;
+  transform: rotateY(calc(var(--booth-open) * -108deg));
+}
+.booth-door-right {
+  right: 0;
+  transform-origin: right center;
+  transform: rotateY(calc(var(--booth-open) * 108deg));
+}
+.booth-crossbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 13px;
+  background: #1e5080 url("/environment/booth-blue-metal.webp") center/500px
+    500px;
+  box-shadow:
+    0 2px 0 #062746,
+    inset 0 1px 0 #829fb277;
+}
+.bar-top {
+  top: 32%;
+}
+.bar-bottom {
+  top: 68%;
+}
+.booth-handle {
+  position: absolute;
+  top: 46%;
+  height: 100px;
+  width: 13px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #293747, #c7cecd 45%, #52677b 85%);
+  box-shadow: 4px 2px 3px #05274688;
+}
+.booth-door-left .booth-handle {
+  right: 5%;
+}
+.booth-door-right .booth-handle {
+  left: 5%;
+}
+.booth-glass-decal {
+  position: absolute;
+  top: 12%;
+  left: 12%;
+  width: 76%;
+  color: #e6e3cb;
+  text-align: center;
+  opacity: 0.8;
+}
+.booth-glass-decal svg {
+  display: block;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 20px;
+}
+.booth-glass-decal b {
+  font: clamp(18px, 2.7vw, 38px)/1.1 var(--display);
+}
+.booth-glass-lettering {
+  position: absolute;
+  top: 42%;
+  left: 22%;
+  width: 65%;
+  font: 11px/1.8 var(--mono);
+  color: #e0e5d2;
+  text-align: center;
+  opacity: 0.8;
+}
+.booth-open {
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: 43%;
+  transform: translate(-50%, -50%) rotate(-2deg);
+  z-index: 7;
+  padding: 16px 24px;
+  background: #f1de63 url("/environment/poster-paper.webp") center/cover;
+  background-blend-mode: multiply;
+  color: #173956;
+  border: 1px solid #74705b;
+  box-shadow: 2px 3px 3px #031f3f77;
+  font: 21px var(--brush);
+  white-space: nowrap;
+}
+.phone-booth[data-enhanced="true"] .booth-open {
+  display: block;
+}
+.phone-booth[data-open="true"] .booth-open {
+  display: none;
+}
+@media (max-width: 900px) {
+  .phone-contact {
+    padding: 50px 4% 65px;
+  }
+  .phone-booth {
+    padding: 12px 12px 0;
+  }
+  .booth-interior {
+    padding: 35px 4% 45px;
+  }
+  .booth-columns {
+    gap: 5%;
+    grid-template-columns: 0.85fr 1.15fr;
+  }
+  .booth-sign {
+    gap: 15px;
+    padding: 15px;
+    height: 90px;
+  }
+  .booth-sign > img {
+    width: 140px;
+  }
+  .booth-sign > span {
+    font-size: 30px;
+  }
+  .booth-sign > svg {
+    width: 30px;
+    height: 30px;
+  }
+  .booth-copy h2 {
+    font-size: 39px;
+  }
+  .booth-form {
+    padding: 32px 22px 25px;
+  }
+  .notepad-email,
+  .notepad-phone {
+    font-size: 22px;
+  }
+  .notepad-location {
+    font-size: 22px;
+  }
+}
+@media (max-width: 700px) {
+  .phone-contact {
+    padding: 40px 3% 55px;
+  }
+  .phone-contact-caption {
+    font-size: 6px;
+    gap: 20px;
+  }
+  .phone-contact-caption span:last-child {
+    text-align: right;
+    max-width: 145px;
+  }
+  .phone-booth {
+    padding: 9px 7px 0;
+  }
+  .booth-sign {
+    height: 75px;
+    border-width: 4px;
+    gap: 10px;
+    padding: 12px;
+  }
+  .booth-sign > span {
+    font-size: 27px;
+    letter-spacing: 0.06em;
+  }
+  .booth-sign > img {
+    display: none;
+  }
+  .booth-sign > svg {
+    width: 29px;
+    height: 29px;
+  }
+  .booth-doorway {
+    border-width: 3px;
+    margin-top: 9px;
+  }
+  .booth-interior {
+    padding: 27px 5% 35px;
+  }
+  .booth-copy {
+    margin-bottom: 12px;
+  }
+  .booth-copy h2 {
+    font-size: 29px;
+    line-height: 1.2;
+  }
+  .booth-copy .eyebrow {
+    font-size: 7px;
+  }
+  .booth-columns {
+    grid-template-columns: 1fr;
+    gap: 27px;
+  }
+  .phone-wall {
+    display: grid;
+    grid-template-columns: 0.43fr 0.57fr;
+    gap: 5px;
+    align-items: center;
+  }
+  .payphone {
+    margin: -20px -10px 0;
+  }
+  .payphone img {
+    width: 155%;
+  }
+  .contact-notepad {
+    margin: 15px -2px 0 0;
+    padding: 23px 11px 16px 18px;
+    border-left-width: 3px;
+    transform: rotate(-2deg);
+  }
+  .contact-notepad::after {
+    left: 11px;
+  }
+  .notepad-heading {
+    font-size: 24px;
+    margin-bottom: 13px;
+  }
+  .notepad-email,
+  .notepad-phone {
+    font-size: 18px;
+    line-height: 1.25;
+  }
+  .notepad-phone {
+    margin: 10px 0 13px;
+  }
+  .notepad-location {
+    font-size: 20px;
+    line-height: 1.2;
+    margin-bottom: 13px;
+  }
+  .notepad-signoff {
+    font-size: 18px;
+  }
+  .notepad-binding {
+    left: 5px;
+    right: 5px;
+    height: 15px;
+    top: -5px;
+    background-size: 18px 100%;
+  }
+  .booth-form {
+    transform: none;
+    max-width: none;
+    margin: 14px 0 0;
+    padding: 31px 20px 24px;
+  }
+  .booth-form .service-check {
+    font-size: 10px;
+  }
+  .booth-form .receipt-total {
+    font-size: 7px;
+  }
+  .booth-door {
+    border-width: 7px;
+  }
+  .booth-handle {
+    width: 8px;
+    height: 75px;
+  }
+  .booth-crossbar {
+    height: 9px;
+  }
+  .booth-glass-decal {
+    left: 8%;
+    width: 84%;
+  }
+  .booth-glass-decal svg {
+    width: 42px;
+    height: 42px;
+  }
+  .booth-glass-decal b {
+    font-size: 18px;
+  }
+  .booth-glass-lettering {
+    font-size: 7px;
+    left: 16%;
+    width: 76%;
+  }
+  .booth-open {
+    font-size: 20px;
+    padding: 13px 19px;
+    top: 32%;
+  }
+}
+@media (max-width: 360px) {
+  .booth-copy h2 {
+    font-size: 25px;
+  }
+  .booth-form {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  .notepad-email,
+  .notepad-phone {
+    font-size: 16px;
+  }
+  .notepad-heading {
+    font-size: 22px;
+  }
+  .notepad-location {
+    font-size: 18px;
+  }
+  .notepad-signoff {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .booth-doors {
+    display: none !important;
+  }
+}
+@media print {
+  .phone-contact {
+    background: #fff;
+    color: #000;
+    padding: 0;
+  }
+  .phone-contact::before,
+  .booth-doors,
+  .booth-open,
+  .phone-wall,
+  .booth-sign,
+  .booth-threshold,
+  .phone-contact-caption {
+    display: none !important;
+  }
+  .phone-booth,
+  .booth-doorway,
+  .booth-interior {
+    border: 0;
+    background: #fff;
+    box-shadow: none;
+    padding: 0;
+  }
+  .booth-columns {
+    display: block;
+  }
+}
+@media (max-width: 700px) {
+  /* Keep the actual contact notepad below the handset at every width. */
+  .phone-wall {
+    display: block;
+  }
+  .payphone {
+    margin: -15px 0 -5px;
+  }
+  .payphone img {
+    width: 80%;
+    max-width: 280px;
+  }
+  .contact-notepad {
+    margin: 10px 0 6px;
+    padding: 30px 20px 22px 27px;
+    width: 100%;
+  }
+  .notepad-heading {
+    font-size: 29px;
+  }
+  .notepad-email {
+    font-size: clamp(16px, 5.2vw, 21px);
+    white-space: nowrap;
+    overflow-wrap: normal;
+  }
+  .notepad-phone {
+    font-size: 24px;
+    margin: 13px 0 17px;
+  }
+  .notepad-location {
+    font-size: 24px;
+  }
+  .notepad-signoff {
+    font-size: 21px;
+  }
+}
+.booth-open {
+  top: 145px;
+}
+@media (max-width: 700px) {
+  .booth-open {
+    top: 105px;
+  }
+}

@@ -365,3 +365,104 @@ test("every mobile counter product opens without swiping", async ({ page }) => {
     await page.locator(".room-stock").evaluate((el) => el.scrollLeft),
   ).toBe(0);
 });
+
+test("the blue booth opens on scroll, exposes verified contact details, and stays open during an inquiry", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.locator(".phone-booth")).toHaveAttribute(
+    "data-open",
+    "false",
+  );
+  await expect(page.locator(".booth-interior")).toHaveAttribute("inert", "");
+  await page.evaluate(() => {
+    document.documentElement.style.scrollBehavior = "auto";
+    const booth = document.querySelector(".phone-booth");
+    scrollTo(
+      0,
+      scrollY + booth.getBoundingClientRect().top - innerHeight * 0.25,
+    );
+  });
+  await expect(page.locator(".phone-booth")).toHaveAttribute(
+    "data-open",
+    "true",
+  );
+  await expect(page.locator(".booth-interior")).not.toHaveAttribute("inert");
+  await expect(page.locator(".notepad-phone")).toHaveAttribute(
+    "href",
+    "tel:+15092904668",
+  );
+  await expect(page.locator(".notepad-phone")).toHaveText("509-290-4668");
+  await expect(page.locator(".notepad-email")).toHaveAttribute(
+    "href",
+    "mailto:hello@momentumstudios.us",
+  );
+  await expect(page.locator(".notepad-location")).toContainText(
+    "Based in Spokane, WA",
+  );
+  await expect(page.locator(".notepad-location")).toContainText(
+    "Working everywhere.",
+  );
+  await page.getByRole("textbox", { name: "Your name" }).fill("Taylor Example");
+  await page.evaluate(() => scrollTo(0, 0));
+  await expect(page.locator(".phone-booth")).toHaveAttribute(
+    "data-open",
+    "true",
+  );
+  await expect(page.getByRole("textbox", { name: "Your name" })).toHaveValue(
+    "Taylor Example",
+  );
+});
+
+test("contact deep links and reduced motion expose the same accessible form", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({
+    reducedMotion: "reduce",
+    viewport: { width: 390, height: 844 },
+  });
+  const page = await context.newPage();
+  await page.goto("/#contact");
+  await expect(page.locator(".phone-booth")).toHaveAttribute(
+    "data-open",
+    "true",
+  );
+  await expect(page.locator(".booth-interior")).not.toHaveAttribute("inert");
+  await expect(page.locator(".booth-doors")).toHaveCSS("display", "none");
+  const result = await new AxeBuilder({ page })
+    .include("#contact")
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+    .analyze();
+  expect(result.violations).toEqual([]);
+  await context.close();
+  const fallback = await browser.newContext({ javaScriptEnabled: false });
+  const noJS = await fallback.newPage();
+  await noJS.goto("/#contact");
+  await expect(noJS.locator(".booth-doors")).toHaveCSS("display", "none");
+  await expect(noJS.getByRole("textbox", { name: "Your name" })).toBeVisible();
+  await fallback.close();
+});
+
+test("the manual booth opener reveals the form and moves focus to the first question", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.evaluate(() => {
+    document.documentElement.style.scrollBehavior = "auto";
+    const booth = document.querySelector(".phone-booth");
+    scrollTo(
+      0,
+      scrollY + booth.getBoundingClientRect().top - innerHeight * 0.55,
+    );
+  });
+  await expect(page.locator(".phone-booth")).toHaveAttribute(
+    "data-open",
+    "false",
+  );
+  await page.getByRole("button", { name: "Open the booth" }).click();
+  await expect(page.locator(".phone-booth")).toHaveAttribute(
+    "data-open",
+    "true",
+  );
+  await expect(page.getByRole("textbox", { name: "Your name" })).toBeFocused();
+});
