@@ -5,3 +5,6 @@ work/
 .env.*
 !.env.example
 .vercel/
+
+playwright-report/
+test-results/

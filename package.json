@@ -6,7 +6,17 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
-    "preview": "vite preview --host 0.0.0.0"
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "playwright test"
   },
-  "devDependencies": {"vite": "^6.3.0"}
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0",
+    "vite": "^6.3.0"
+  },
+  "dependencies": {
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/dm-mono": "^5.3.1",
+    "@fontsource/permanent-marker": "^5.3.1"
+  }
 }

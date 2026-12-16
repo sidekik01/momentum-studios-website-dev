@@ -1,0 +1,114 @@
+[
+  {
+    "id": "motion",
+    "name": "Momentum Motion",
+    "service": "Video Production",
+    "shape": "can",
+    "color": "#efca35",
+    "ink": "#bf2c22",
+    "tag": "FRAME BY FRAME",
+    "line": "From the first treatment to the final cut.",
+    "description": "Brand films, commercials, interviews and short-form video. Concept development, production and post, with a clear point of view.",
+    "capabilities": [
+      "Brand films & commercials",
+      "Interviews & short-form video",
+      "Production & post-production"
+    ]
+  },
+  {
+    "id": "crunch",
+    "name": "Content Crunch",
+    "service": "Content Systems",
+    "shape": "box",
+    "color": "#ff7c37",
+    "ink": "#183faf",
+    "tag": "GOOD IDEAS. REGULARLY.",
+    "line": "A little structure. A lot of originality.",
+    "description": "Content concepts, editorial planning, ongoing content creation and publishing support. A considered plan for putting the finished work to use.",
+    "capabilities": [
+      "Content concepts & calendars",
+      "Format planning",
+      "Ongoing creation & publishing support"
+    ]
+  },
+  {
+    "id": "frames",
+    "name": "Fresh Frames",
+    "service": "Photography",
+    "shape": "carton",
+    "color": "#add23f",
+    "ink": "#163ba5",
+    "tag": "FRESH PERSPECTIVE",
+    "line": "Every frame, considered.",
+    "description": "Campaign imagery, portraits, products and spaces. Photography shaped around the subject and where the images will live.",
+    "capabilities": [
+      "Campaign & brand photography",
+      "Portraits, products & spaces",
+      "Images for digital & print"
+    ]
+  },
+  {
+    "id": "social",
+    "name": "Social Pop",
+    "service": "Organic Social",
+    "shape": "bottle",
+    "color": "#ee4682",
+    "ink": "#16379c",
+    "tag": "MADE TO BE SHARED",
+    "line": "Give your channels a point of view.",
+    "description": "Social-first content, editorial planning and publishing support for your organic channels.",
+    "capabilities": [
+      "Social-first concepts",
+      "Photo & short-form content",
+      "Planning & publishing support"
+    ]
+  },
+  {
+    "id": "heat",
+    "name": "Paid Heat",
+    "service": "Google & Meta Advertising",
+    "shape": "sauce",
+    "color": "#df3925",
+    "ink": "#f7da45",
+    "tag": "TURN UP THE HEAT",
+    "line": "Put the creative to work.",
+    "description": "Creative-led paid campaigns: ad concepts, assets, campaign execution, optimization and performance feedback that informs the next round of creative.",
+    "capabilities": [
+      "Google Ads & Meta Ads",
+      "Ad concepts & creative assets",
+      "Campaign management & optimization"
+    ]
+  },
+  {
+    "id": "sites",
+    "name": "Clean Sites",
+    "service": "Website Development",
+    "shape": "tin",
+    "color": "#244cc1",
+    "ink": "#fff0b5",
+    "tag": "A HOME FOR YOUR BRAND",
+    "line": "Make a place of your own.",
+    "description": "Website design and development that brings your brand’s visual direction into a clear, usable digital experience.",
+    "capabilities": [
+      "Website design",
+      "Website development",
+      "Responsive layouts & clear contact paths"
+    ]
+  },
+  {
+    "id": "blend",
+    "name": "Original Blend",
+    "service": "Creative Direction & Campaign Development",
+    "shape": "bag",
+    "color": "#ecd8b2",
+    "ink": "#a92c24",
+    "tag": "THE HOUSE SPECIAL",
+    "line": "Give the idea a direction.",
+    "description": "Concepts, treatments, moodboards, art direction and campaign visuals. A shared visual language to carry through the shoot and the finished work.",
+    "capabilities": [
+      "Creative direction & campaign concepts",
+      "Treatments, moodboards & art direction",
+      "Campaign visuals, layouts & design assets"
+    ]
+  }
+]
