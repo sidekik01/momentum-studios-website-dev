@@ -181,7 +181,10 @@ function openService(service, trigger) {
   document.querySelector("#dialog-line").textContent = service.line;
   document.querySelector("#dialog-description").textContent =
     service.description;
-  document.querySelector("#dialog-image").src = `/products/${service.id}.svg`;
+  const artworkIndex = services.indexOf(service);
+  const artwork = document.querySelector("#dialog-image image");
+  artwork.setAttribute("x", String(-394 * (artworkIndex % 4)));
+  artwork.setAttribute("y", String(-499 * Math.floor(artworkIndex / 4)));
   const list = document.querySelector("#dialog-capabilities");
   list.replaceChildren(
     ...service.capabilities.map((capability) => {
