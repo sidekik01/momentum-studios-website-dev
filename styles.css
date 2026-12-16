@@ -3993,3 +3993,14 @@ body:has(dialog[open]) {
 }
 .right-poster strong { font-size: 1.45cqw; }
 .right-poster .poster-bottom { font-size: 0.45cqw; }
+
+/* Compact notice tucked into the upper-left of the right-hand pane. */
+.right-poster {
+  left: 64%;
+  top: 46%;
+  aspect-ratio: auto;
+  padding: 0.7% 0.65%;
+  transform: rotate(4deg);
+}
+.right-poster .poster-border { display: none; }
+.right-poster strong { margin: 0 0 0.25em; }
