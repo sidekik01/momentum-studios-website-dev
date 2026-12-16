@@ -261,7 +261,7 @@ button img {
   color: #a12c24;
   z-index: 2;
   isolation: isolate;
-  filter: drop-shadow(0.5px 0.8px 0.6px #11180c70);
+  filter: none;
 }
 /* Paper is flush to the inner pane: no floating card shadow. The real paper
    photograph is tinted as fluorescent stock, with ambient edge shading. */
@@ -279,8 +279,8 @@ button img {
   background-blend-mode: multiply;
   clip-path: var(--paper-edge);
   box-shadow:
-    inset 0 1px 1px #fff9bc77,
-    inset -1px -2px 2px #62481c3b;
+    inset 0 0 0 0.5px #55462733,
+    inset 0 -1px 1px #62481c18;
 }
 .poster-border {
   position: absolute;
@@ -291,56 +291,18 @@ button img {
   opacity: 0.66;
   pointer-events: none;
 }
-/* Translucent, torn masking tape with glue, ridges and a fine contact shadow. */
-.window-poster::after,
-.poster-tape-bottom {
+/* Reflections continue over the ink: the paper sits against the inner glass. */
+.window-poster::after {
   content: "";
   position: absolute;
-  left: 26%;
-  top: -5.5%;
-  width: 22%;
-  height: 13%;
+  inset: 0;
   z-index: 3;
   pointer-events: none;
-  background:
-    linear-gradient(
-      100deg,
-      #bdb38b55,
-      #e5d7a899 15%,
-      #cabb8a77 55%,
-      #f0dfb388 83%,
-      #bbac7b66
-    ),
-    repeating-linear-gradient(88deg, #fff9d50c 0 1px, #6555330a 2px 3px);
-  box-shadow:
-    inset 0 0.5px 0 #fff5c166,
-    inset 0 -0.5px 0 #69593844;
-  clip-path: polygon(
-    2% 0,
-    97% 1%,
-    100% 13%,
-    97% 24%,
-    100% 36%,
-    98% 48%,
-    100% 65%,
-    97% 76%,
-    99% 90%,
-    96% 100%,
-    0% 98%,
-    3% 84%,
-    0% 73%,
-    2% 59%,
-    0% 47%,
-    3% 31%,
-    0% 16%
-  );
-  transform: rotate(-8deg);
-}
-.poster-tape-bottom {
-  left: 73%;
-  top: 93%;
-  width: 18%;
-  transform: rotate(11deg);
+  clip-path: var(--paper-edge);
+  background: linear-gradient(112deg,
+    transparent 0 18%, #f1ead112 19% 24%, transparent 26% 71%,
+    #edf0dc16 72% 78%, transparent 80%);
+  box-shadow: inset 0 0 0 0.5px #1f332b33;
 }
 .poster-print-wear {
   position: absolute;
