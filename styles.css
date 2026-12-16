@@ -4067,3 +4067,59 @@ body:has(dialog[open]) {
     bottom: -0.6vw;
   }
 }
+/* Updated aisle messaging and physical portfolio display. */
+.aisle-heading h2 { font-size: clamp(28px, 3.5vw, 50px); line-height: 1.2; }
+.aisle-heading h2 span { display: block; font-size: 0.85em; margin-top: 0.5em; }
+.aisle-originality-note {
+  background: #e9d547 url('/environment/poster-paper.webp') center / cover;
+  background-blend-mode: multiply;
+  color: #213c30;
+  padding: 25px;
+  transform: rotate(3deg);
+  box-shadow: 3px 5px 5px #21382f44;
+  max-width: 260px;
+  font: 24px/1.2 var(--brush);
+}
+.aisle-originality-note p { margin: 10px 0 0; }
+.aisle-originality-note strong { font-weight: 400; }
+.hanging-sign { font-size: 13px; }
+.inventory-heading .eyebrow { font-size: 11px; }
+.phone-contact-caption { font-size: 11px; }
+.inventory-note .eyebrow { font-size: 13px; }
+.inventory-note h3 { letter-spacing: 0; font-size: clamp(28px, 2.7vw, 40px); }
+.portfolio-atm { position: relative; width: 100%; max-width: 600px; margin: auto; }
+.atm-cabinet { display: block; width: 100%; height: auto; filter: drop-shadow(9px 14px 10px #06171188); }
+.atm-screen {
+  position: absolute;
+  left: 27%; top: 24.5%; width: 46%; height: 23%;
+  background: #111c1b;
+  border-radius: 3%; overflow: hidden;
+  box-shadow: inset 0 0 12px #000b;
+}
+.atm-standby {
+  height: 100%; display: flex; flex-direction: column; justify-content: center;
+  align-items: center; padding: 8%; color: var(--cream); text-align: center;
+  background: repeating-linear-gradient(0deg, #071c151a 0 2px, #adc6a211 3px 4px);
+}
+.atm-standby strong { font: clamp(13px, 2vw, 27px)/1.2 var(--display); }
+.atm-standby span { font: clamp(5px, .55vw, 8px)/1.5 var(--mono); margin-top: 12px; }
+.portfolio-video { width: 100%; height: 100%; object-fit: contain; background: #000; }
+.atm-standby[hidden], .portfolio-video[hidden] { display: none; }
+.footer-goodbye { text-align: center; }
+.footer-bottom { font-size: 9px; }
+@media (max-width: 700px) {
+  .hanging-sign { font-size: 10px; }
+  .phone-contact-caption { font-size: 9px; }
+  .aisle-originality-note { font-size: 23px; max-width: 100%; padding: 20px; }
+  .aisle-heading { display: grid; grid-template-columns: 1fr; gap: 24px; }
+  .aisle-heading h2 { font-size: 27px; }
+  .inventory-heading h2 { font-size: 34px; }
+  .portfolio-atm { max-width: 430px; }
+  .atm-standby strong { font-size: clamp(15px, 5vw, 22px); }
+  .atm-standby span { font-size: 5px; margin-top: 8px; }
+  .footer-bottom { flex-direction: column; flex-wrap: nowrap; gap: 16px; font-size: 8px; text-align: center; }
+  .footer-bottom > span, .footer-bottom > a:not(:first-child) { width: 100%; }
+  .footer-bottom > a:not(:first-child) { order: 0; }
+  .footer-bottom > span { order: 1; }
+  .footer-bottom > a:first-child { order: 3; width: auto; margin-top: 8px; }
+}

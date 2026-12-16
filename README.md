@@ -72,3 +72,6 @@ Tests build and serve the actual production bundle on port 4175. They cover both
 ## Deployment
 
 The redesign is isolated on `design/momentum-bodega`; `main` retains the previous site. Push this branch to the existing Git-connected Vercel website project for a preview. Do not deploy into Momentum OS, merge automatically, attach custom domains, or modify momentumstudios.us.
+
+
+Aisle 02 uses an original photographic vintage ATM cabinet with a separate HTML portfolio screen. Set `portfolioVideo` in `src/studio-media.json` to supplied client-work footage to reveal native video controls. With no footage configured, the screen shows an explicit portfolio-on-request standby; no sample client work is generated. Clean Sites is represented by a realistic trigger spray bottle in the shared product sheet. The mobile footer stacks the back link, location, copyright, then logo.

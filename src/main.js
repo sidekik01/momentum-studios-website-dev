@@ -466,3 +466,17 @@ if (phoneBooth) {
   if (location.hash === "#contact") revealContactBooth();
   else renderPhoneBooth();
 }
+
+// Portfolio footage is supplied separately from the studio's hero film.
+const portfolioVideo = document.querySelector(".portfolio-video");
+if (portfolioVideo && studioMedia.portfolioVideo) {
+  portfolioVideo.src = studioMedia.portfolioVideo;
+  portfolioVideo.hidden = false;
+  document.querySelector(".atm-standby").hidden = true;
+  new IntersectionObserver(entries => {
+    if (!entries[0].isIntersecting) portfolioVideo.pause();
+  }).observe(portfolioVideo);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) portfolioVideo.pause();
+  });
+}
