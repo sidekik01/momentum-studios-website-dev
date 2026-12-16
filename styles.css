@@ -4033,3 +4033,22 @@ body:has(dialog[open]) {
     right: 15.5%;
   }
 }
+@media (max-width: 700px) and (orientation: portrait) {
+  /* Package width follows its own slot, rather than the tall scene canvas. */
+  .room-stock .counter-product-art {
+    width: calc(92% * var(--physical-scale, 1));
+    max-width: 98%;
+    height: auto;
+    aspect-ratio: 394 / 499;
+    bottom: -0.5vw;
+    filter: brightness(0.96) saturate(0.93) drop-shadow(1px 1px 1px #25201144);
+  }
+  .room-stock .counter-product::before {
+    left: 15%;
+    bottom: 0;
+    width: 70%;
+    height: 3px;
+    filter: blur(1px);
+    transform: none;
+  }
+}

@@ -348,6 +348,15 @@ test("every mobile counter product opens without swiping", async ({ page }) => {
     scrollTo(0, (entrance.offsetHeight - sticky.offsetHeight) * 0.9);
   });
   await expect(page.locator(".room-plane")).not.toHaveAttribute("inert");
+  const packageBounds = await page.locator(".counter-product-art").evaluateAll(items =>
+    items.map(item => {
+      const rect = item.getBoundingClientRect();
+      return { left: rect.left, right: rect.right };
+    })
+  );
+  for (let i = 1; i < packageBounds.length; i++) {
+    expect(packageBounds[i].left).toBeGreaterThanOrEqual(packageBounds[i - 1].right);
+  }
   for (const id of [
     "motion",
     "crunch",
