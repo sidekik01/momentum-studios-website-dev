@@ -3970,3 +3970,15 @@ body:has(dialog[open]) {
   .counter-overview-hint { bottom: 19%; }
   .scene-effects-toggle { bottom: 11%; }
 }
+
+/* Keep the closing message together, with breathing room in the script. */
+.footer-goodbye {
+  white-space: nowrap;
+  font-size: clamp(17px, 5.2vw, 78px);
+}
+.footer-goodbye > span { letter-spacing: 0.015em; }
+.footer-goodbye sup {
+  font-size: 0.18em;
+  margin-left: 0.35em;
+  top: 0.3em;
+}
