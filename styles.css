@@ -224,41 +224,138 @@ button img {
     hue-rotate(351deg) brightness(86%) contrast(91%);
 }
 .window-poster {
+  --paper-color: #e8cc39;
+  --paper-edge: polygon(
+    0.3% 0.5%,
+    19% 0%,
+    43% 0.3%,
+    69% 0%,
+    99.6% 0.4%,
+    100% 27%,
+    99.7% 59%,
+    100% 85%,
+    99.4% 100%,
+    74% 99.6%,
+    47% 100%,
+    23% 99.7%,
+    0.4% 100%,
+    0% 72%,
+    0.3% 49%,
+    0% 21%
+  );
   position: absolute;
-  box-shadow: 1px 5px 7px #0006;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
   padding: 1.1%;
-  background: #eed132;
-  color: var(--red);
+  background: transparent;
+  color: #a12c24;
   z-index: 2;
+  isolation: isolate;
+  filter: drop-shadow(0.5px 0.8px 0.6px #11180c70);
 }
-.window-poster:before {
+/* Paper is flush to the inner pane: no floating card shadow. The real paper
+   photograph is tinted as fluorescent stock, with ambient edge shading. */
+.window-poster::before {
   content: "";
   position: absolute;
-  inset: 6%;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--paper-color);
+  background-image:
+    linear-gradient(108deg, #5e482012, transparent 22% 76%, #6640201c),
+    url("/environment/poster-paper.webp");
+  background-size: 100% 100%;
+  background-blend-mode: multiply;
+  clip-path: var(--paper-edge);
+  box-shadow:
+    inset 0 1px 1px #fff9bc77,
+    inset -1px -2px 2px #62481c3b;
+}
+.poster-border {
+  position: absolute;
+  inset: 6.5%;
   border: 1px solid currentColor;
+  border-radius: 0.7% 0.2% 0.8% 0.3%;
+  transform: rotate(-0.3deg) skewY(0.15deg);
+  opacity: 0.66;
   pointer-events: none;
 }
-.window-poster:after {
+/* Translucent, torn masking tape with glue, ridges and a fine contact shadow. */
+.window-poster::after,
+.poster-tape-bottom {
   content: "";
   position: absolute;
-  left: 39%;
-  top: -5%;
-  width: 23%;
-  height: 10%;
-  background: #e2cc89b0;
-  transform: rotate(5deg);
+  left: 26%;
+  top: -5.5%;
+  width: 22%;
+  height: 13%;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      100deg,
+      #bdb38b55,
+      #e5d7a899 15%,
+      #cabb8a77 55%,
+      #f0dfb388 83%,
+      #bbac7b66
+    ),
+    repeating-linear-gradient(88deg, #fff9d50c 0 1px, #6555330a 2px 3px);
+  box-shadow:
+    inset 0 0.5px 0 #fff5c166,
+    inset 0 -0.5px 0 #69593844;
+  clip-path: polygon(
+    2% 0,
+    97% 1%,
+    100% 13%,
+    97% 24%,
+    100% 36%,
+    98% 48%,
+    100% 65%,
+    97% 76%,
+    99% 90%,
+    96% 100%,
+    0% 98%,
+    3% 84%,
+    0% 73%,
+    2% 59%,
+    0% 47%,
+    3% 31%,
+    0% 16%
+  );
+  transform: rotate(-8deg);
+}
+.poster-tape-bottom {
+  left: 73%;
+  top: 93%;
+  width: 18%;
+  transform: rotate(11deg);
+}
+.poster-print-wear {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: url("/environment/poster-paper.webp") center/100% 100%;
+  mix-blend-mode: soft-light;
+  opacity: 0.18;
+  clip-path: var(--paper-edge);
+  pointer-events: none;
+}
+.window-poster h1,
+.window-poster strong {
+  mix-blend-mode: multiply;
+  opacity: 0.94;
 }
 .headline-poster {
   left: 13%;
-  top: 58%;
+  top: 55%;
   width: 22%;
   height: 20%;
-  transform: rotate(-4deg);
+  transform: rotate(-1.4deg) skewY(0.4deg);
 }
 .headline-poster h1 {
   font: clamp(17px, 2.6vw, 46px)/1.03 var(--display);
@@ -279,12 +376,12 @@ button img {
 }
 .right-poster {
   left: 66%;
-  top: 58%;
+  top: 56%;
   width: 21%;
   height: 19%;
-  color: #123797;
-  background: #e876a1;
-  transform: rotate(3deg);
+  color: #183882;
+  --paper-color: #df7896;
+  transform: rotate(1.1deg) skewY(-0.3deg);
 }
 .right-poster strong {
   font: clamp(16px, 2.35vw, 41px)/1.05 var(--display);
@@ -307,21 +404,83 @@ button img {
   font-size: 1.4em;
   display: block;
 }
+.window-glazing,
 .window-sheen {
   position: absolute;
-  inset: 44% 9% 12%;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  /* Mask each pane independently, leaving the doorway and metal mullions clear. */
+  clip-path: polygon(
+    12.4% 43%,
+    37.8% 43%,
+    37.8% 76.4%,
+    12.4% 76.4%,
+    12.4% 43%,
+    62% 43%,
+    90.5% 43%,
+    90.5% 76.4%,
+    62% 76.4%,
+    62% 43%,
+    12.4% 43%
+  );
+}
+.window-glazing {
   background: linear-gradient(
-    105deg,
-    transparent 0 35%,
-    #fff2 35.5%,
-    transparent 45%,
-    transparent 75%,
-    #fff1 75.5%,
-    transparent 86%
+    180deg,
+    #27382e22 43%,
+    transparent 53% 67%,
+    #3c302017 76%
+  );
+}
+.window-glazing::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      106deg,
+      transparent 13%,
+      #e6e8cf38 19%,
+      transparent 28%,
+      transparent 65%,
+      #dfe7ce38 74%,
+      transparent 87%
+    ),
+    radial-gradient(ellipse at 23% 46%, #d5d8bb20, transparent 45%);
+  mix-blend-mode: screen;
+  opacity: 0.28;
+}
+.window-glazing::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/environment/window-wear.svg") center/100% 100%;
+  opacity: 0.6;
+}
+.window-sheen {
+  z-index: 6;
+  background: linear-gradient(
+    112deg,
+    transparent 13%,
+    #e9eed41a 13.2%,
+    #f5f5e827 19%,
+    transparent 24%,
+    transparent 65%,
+    #e5edd326 65.2%,
+    #f3eedf30 72%,
+    transparent 82%
   );
   opacity: 0.5;
-  pointer-events: none;
-  animation: glass-light 12s ease-in-out infinite alternate;
+  animation: window-light 14s ease-in-out infinite alternate;
+}
+@keyframes window-light {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 0.58;
+  }
 }
 .door-frame {
   position: absolute;
@@ -401,13 +560,18 @@ button img {
   top: 18%;
   left: 12%;
   width: 73%;
-  background: #c6d74c;
+  background-color: #c6d74c;
+  background-image: url("/environment/poster-paper.webp");
+  background-size: 100% 100%;
+  background-blend-mode: multiply;
   padding: 12% 6%;
   color: #183b30;
   font: clamp(7px, 1.1vw, 18px)/1.05 var(--display);
   text-align: center;
   transform: rotate(-5deg);
-  box-shadow: 1px 2px 3px #0008;
+  box-shadow:
+    0.5px 0.7px 0.6px #0006,
+    inset 0 0 1px #77752d66;
 }
 .door-hours {
   position: absolute;
@@ -530,7 +694,10 @@ button img {
 }
 .enter-link {
   display: block;
-  background: var(--yellow);
+  background-color: var(--yellow);
+  background-image: url("/environment/poster-paper.webp");
+  background-size: 100% 100%;
+  background-blend-mode: multiply;
   color: #ad291e;
   padding: 14px 20px;
   text-decoration: none;
@@ -538,7 +705,7 @@ button img {
   white-space: nowrap;
   transform: rotate(-3deg);
   border: 1px solid #a28325;
-  box-shadow: 3px 5px 0 #592a1f99;
+  box-shadow: 0.7px 1.3px 1px #241b1766;
   transition: transform 0.2s;
 }
 .enter-link:hover {
@@ -1694,16 +1861,6 @@ body:has(dialog[open]) {
     transform: translateX(-50%);
   }
 }
-@keyframes glass-light {
-  from {
-    transform: translateX(-2%);
-    opacity: 0.3;
-  }
-  to {
-    transform: translateX(3%);
-    opacity: 0.6;
-  }
-}
 @media (min-width: 1800px) {
   .shelving,
   .aisle-heading,
@@ -1838,13 +1995,13 @@ body:has(dialog[open]) {
   }
   .headline-poster {
     left: 19%;
-    top: 57%;
-    height: 22%;
-    width: 21%;
+    top: 56%;
+    height: 19%;
+    width: 18.5%;
     padding: 1%;
   }
   .headline-poster h1 {
-    font-size: 4.1vw;
+    font-size: 3.6vw;
   }
   .poster-mini,
   .poster-bottom {
@@ -1852,9 +2009,9 @@ body:has(dialog[open]) {
   }
   .right-poster {
     left: 62%;
-    top: 58%;
+    top: 56%;
     width: 19%;
-    height: 20%;
+    height: 19%;
   }
   .right-poster strong {
     font-size: 4vw;

@@ -29,7 +29,7 @@ Vite explicitly builds `/` and `/services.html`. All images and fonts are self-h
 
 ## Entrance
 
-The front elevation has a doorway cutout. Two separate glass doors hinge inward while the camera travels in CSS perspective. The room is a rear plane 900px behind the facade, with independent floor/side layers and foreground products. No exterior/interior crossfade. Scroll reverses the motion; “Come on in” follows the same path. Wheel, touch or navigation keys interrupt the guided entry. Header links and “Skip the entrance” bypass it. Reduced-motion uses a short static storefront and normal anchor navigation.
+The front elevation has a doorway cutout. Two separate glass doors hinge inward while the camera travels in CSS perspective. The room is a rear plane 900px behind the facade, with independent floor/side layers and foreground products. Window posters use an original photographic paper material, translucent torn tape, slight print wear and separately masked glass reflections. They remain live HTML and sit within each pane; the glass does not duplicate the original background poster lettering. No exterior/interior crossfade. Scroll reverses the motion; “Come on in” follows the same path. Wheel, touch or navigation keys interrupt the guided entry. Header links and “Skip the entrance” bypass it. Reduced-motion uses a short static storefront and normal anchor navigation.
 
 ## Content and contact boundaries
 
