@@ -61,7 +61,7 @@ test("all seven products open accurate details; keyboard closes and restores foc
   await page.goto("/#services");
   await expect(page.locator("[data-product]")).toHaveCount(7);
   for (const name of productNames) {
-    const product = page.getByRole("button", {
+    const product = page.locator(".creative-aisle").getByRole("button", {
       name: new RegExp(`Explore ${name}`),
     });
     await product.click();
@@ -154,12 +154,10 @@ test("the pinned entrance uses independent depth and reverses when scrolling bac
       .toBeCloseTo(progress, 2);
   };
   await scrollProgress(0.5);
-  const half = await page
-    .locator(".store-camera")
-    .evaluate((element) => ({
-      z: parseFloat(element.style.getPropertyValue("--camera-z")),
-      angle: parseFloat(element.style.getPropertyValue("--door-angle")),
-    }));
+  const half = await page.locator(".store-camera").evaluate((element) => ({
+    z: parseFloat(element.style.getPropertyValue("--camera-z")),
+    angle: parseFloat(element.style.getPropertyValue("--door-angle")),
+  }));
   expect(half.z).toBeGreaterThan(400);
   expect(half.angle).toBeGreaterThan(70);
   await scrollProgress(1);
@@ -224,4 +222,82 @@ test("essential page and dialog accessibility", async ({ page }) => {
     .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
     .analyze();
   expect(dialog.violations).toEqual([]);
+});
+
+test("foreground counter products open services and CRTs are ready without a fake video", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.locator(".room-plane")).toHaveAttribute("inert", "");
+  await page.evaluate(() => {
+    document.documentElement.style.scrollBehavior = "auto";
+    const entrance = document.querySelector(".entrance");
+    const sticky = document.querySelector(".entrance-sticky");
+    scrollTo(0, (entrance.offsetHeight - sticky.offsetHeight) * 0.9);
+  });
+  await expect(page.locator(".room-plane")).not.toHaveAttribute("inert");
+  await expect(page.locator("[data-room-product]")).toHaveCount(7);
+  for (const id of [
+    "motion",
+    "crunch",
+    "frames",
+    "social",
+    "heat",
+    "sites",
+    "blend",
+  ]) {
+    const button = page.locator(`[data-room-product="${id}"]`);
+    await button.click();
+    await expect(page.getByRole("dialog")).toBeVisible();
+    await expect(page.locator("#dialog-description")).not.toBeEmpty();
+    await page.keyboard.press("Escape");
+    await expect(button).toBeFocused();
+  }
+  await expect(page.locator(".feature-standby")).toBeVisible();
+  await expect(page.locator(".feature-video")).toBeHidden();
+  expect(await page.locator(".feature-video").getAttribute("src")).toBeNull();
+  expect(
+    await page
+      .locator(".feature-video")
+      .evaluate((video) => video.loop && video.controls && video.playsInline),
+  ).toBe(true);
+  await expect(page.locator(".room-brand-tv img")).toBeVisible();
+  const effects = page.getByRole("button", {
+    name: "Pause television static effects",
+  });
+  await effects.click();
+  await expect(page.locator(".room-plane")).toHaveClass(/tv-effects-paused/);
+  await expect(page.locator(".brand-tv-noise")).toHaveCSS(
+    "animation-name",
+    "none",
+  );
+  const result = await new AxeBuilder({ page })
+    .include(".room-plane")
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+    .analyze();
+  expect(result.violations).toEqual([]);
+});
+
+test("the phone counter can reveal every package without clipping the page", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.evaluate(() => {
+    document.documentElement.style.scrollBehavior = "auto";
+    const entrance = document.querySelector(".entrance"),
+      sticky = document.querySelector(".entrance-sticky");
+    scrollTo(0, (entrance.offsetHeight - sticky.offsetHeight) * 0.9);
+  });
+  await expect(page.locator(".room-plane")).not.toHaveAttribute("inert");
+  for (const id of ["motion", "blend"]) {
+    await page.locator(`[data-room-product="${id}"]`).click();
+    await expect(page.getByRole("dialog")).toBeVisible();
+    await page.keyboard.press("Escape");
+  }
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
 });

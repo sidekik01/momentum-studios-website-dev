@@ -1,8 +1,13 @@
 import services from "./services.json";
+import studioMedia from "./studio-media.json";
 
 const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
 const entrance = document.querySelector(".entrance");
 const camera = document.querySelector(".store-camera");
+const room = document.querySelector(".room-plane");
+const sceneEffectsToggle = document.querySelector(".scene-effects-toggle");
+const featureVideo = document.querySelector(".feature-video");
+let sceneVideoIsVisible = false;
 let entranceFrame = 0;
 let entranceTop = 0;
 let entranceTravel = 1;
@@ -18,8 +23,16 @@ function renderEntrance() {
   const progress = motionPreference.matches
     ? 0
     : clamp((scrollY - entranceTop) / entranceTravel);
-  const doorProgress = smoothstep(clamp((progress - 0.08) / 0.48));
-  const travel = smoothstep(progress) * 1035;
+  // Arrive before the sticky section ends, giving the counter a useful dwell.
+  const sceneProgress = clamp(progress / 0.78);
+  const doorProgress = smoothstep(clamp((sceneProgress - 0.08) / 0.48));
+  const travel = smoothstep(sceneProgress) * 1035;
+  const counterIsVisible =
+    sceneProgress > 0.78 &&
+    scrollY < entranceTop + entrance.offsetHeight - innerHeight * 0.25;
+  if (room && room.inert !== !counterIsVisible) room.inert = !counterIsVisible;
+  if (sceneEffectsToggle) sceneEffectsToggle.hidden = !counterIsVisible;
+  updateSceneVideoVisibility(counterIsVisible);
   camera.style.setProperty("--camera-z", `${travel.toFixed(2)}px`);
   camera.style.setProperty(
     "--door-angle",
@@ -27,7 +40,7 @@ function renderEntrance() {
   );
   camera.style.setProperty(
     "--facade-visibility",
-    progress > 0.98 ? "hidden" : "visible",
+    sceneProgress > 0.98 ? "hidden" : "visible",
   );
   entrance.style.setProperty("--progress", progress.toFixed(4));
   entrance.style.setProperty(
@@ -56,11 +69,31 @@ function measureEntrance() {
 if (entrance) {
   // The first viewport starts at the street, with the site header visible.
   const roomStock = document.querySelector(".room-stock");
-  services.forEach((service) => {
-    const image = new Image(270, 340);
-    image.src = `/products/${service.id}.svg`;
-    image.alt = "";
-    roomStock.append(image);
+  const physicalScales = [0.9, 1.01, 1.06, 1.02, 0.98, 0.88, 1];
+  const grounding = [0, 1, 0, -0.5, 1.8, 3, 2.8];
+  services.forEach((service, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "counter-product";
+    button.dataset.roomProduct = service.id;
+    button.setAttribute(
+      "aria-label",
+      `Explore ${service.name} — ${service.service}`,
+    );
+    button.setAttribute("aria-haspopup", "dialog");
+    button.setAttribute("aria-controls", "service-dialog");
+    button.style.setProperty("--column", String(index % 4));
+    button.style.setProperty("--row", String(Math.floor(index / 4)));
+    button.style.setProperty("--physical-scale", String(physicalScales[index]));
+    button.style.setProperty("--grounding", `${grounding[index]}%`);
+    const art = document.createElement("span");
+    art.className = "counter-product-art";
+    art.setAttribute("aria-hidden", "true");
+    const ticket = document.createElement("span");
+    ticket.className = "counter-product-ticket";
+    ticket.textContent = service.name;
+    button.append(art, ticket);
+    roomStock.append(button);
   });
   addEventListener("scroll", scheduleEntrance, { passive: true });
   addEventListener("resize", measureEntrance, { passive: true });
@@ -159,14 +192,17 @@ function openService(service, trigger) {
   dialog.scrollTop = 0;
   document.querySelector(".dialog-close").focus({ preventScroll: true });
 }
-document.querySelectorAll("[data-product]").forEach((button) => {
-  button.addEventListener("click", () => {
-    const service = services.find(
-      (entry) => entry.id === button.dataset.product,
-    );
-    if (service) openService(service, button);
+document
+  .querySelectorAll("[data-product], [data-room-product]")
+  .forEach((button) => {
+    button.addEventListener("click", () => {
+      const service = services.find(
+        (entry) =>
+          entry.id === (button.dataset.product || button.dataset.roomProduct),
+      );
+      if (service) openService(service, button);
+    });
   });
-});
 dialog
   ?.querySelector(".dialog-close")
   .addEventListener("click", () => dialog.close());
@@ -279,3 +315,59 @@ if (
 ) {
   document.querySelector(legacyHashes[location.hash])?.scrollIntoView();
 }
+
+// No placeholder URL: the CRT remains on its branded standby screen until an
+// actual studio clip is configured. Native controls remain available when loaded.
+function updateSceneVideoVisibility(visible) {
+  if (visible === sceneVideoIsVisible) return;
+  sceneVideoIsVisible = visible;
+  if (!featureVideo?.getAttribute("src")) return;
+  if (!visible || motionPreference.matches || document.hidden) {
+    featureVideo.pause();
+  } else {
+    featureVideo.play().catch(() => {
+      /* Native play control is the fallback. */
+    });
+  }
+}
+if (featureVideo && studioMedia.featureVideo) {
+  featureVideo.src = studioMedia.featureVideo;
+  featureVideo.setAttribute("aria-label", studioMedia.featureVideoLabel);
+  featureVideo.preload = "metadata";
+  featureVideo.muted = true;
+  featureVideo.addEventListener("loadeddata", () => {
+    featureVideo.hidden = false;
+    document.querySelector(".feature-standby").hidden = true;
+    if (sceneVideoIsVisible && !motionPreference.matches && !document.hidden) {
+      featureVideo.play().catch(() => {});
+    }
+  });
+  featureVideo.addEventListener("error", () => {
+    featureVideo.hidden = true;
+    document.querySelector(".feature-standby").hidden = false;
+    document.querySelector("#studio-media-status").textContent =
+      "The studio film could not load. You can still explore all services below.";
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) featureVideo.pause();
+    else if (sceneVideoIsVisible && !motionPreference.matches)
+      featureVideo.play().catch(() => {});
+  });
+  motionPreference.addEventListener("change", () => {
+    if (motionPreference.matches) featureVideo.pause();
+  });
+}
+sceneEffectsToggle?.addEventListener("click", () => {
+  const enabled = sceneEffectsToggle.getAttribute("aria-pressed") !== "true";
+  sceneEffectsToggle.setAttribute("aria-pressed", String(enabled));
+  sceneEffectsToggle.setAttribute(
+    "aria-label",
+    enabled
+      ? "Pause television static effects"
+      : "Resume television static effects",
+  );
+  sceneEffectsToggle.textContent = enabled
+    ? "TV EFFECTS: ON"
+    : "TV EFFECTS: OFF";
+  room?.classList.toggle("tv-effects-paused", !enabled);
+});

@@ -13,14 +13,15 @@ npm run build
 npm run preview
 ```
 
-Vite explicitly builds `/` and `/services.html`. All images and fonts are self-hosted. Headlines and package lettering use Knewave, script accents use Yellowtail, and receipt/navigation details use DM Mono. The seven service packages are original SVG illustrations with outlined display lettering, transparent backgrounds, separate silhouettes, supplied Momentum branding and decorative proprietary barcodes. The exterior and interior are generated environmental concept artwork, **not portfolio or client work**.
+Vite explicitly builds `/` and `/services.html`. All images and fonts are self-hosted. Headlines and package lettering use Knewave, script accents use Yellowtail, and receipt/navigation details use DM Mono. The seven service packages are original SVG illustrations with outlined display lettering, transparent backgrounds, separate silhouettes, supplied Momentum branding and decorative proprietary barcodes. The exterior, interior and photographic counter package renders are generated environmental concept artwork, **not portfolio or client work**. The foreground counter packages use a shared transparent WebP sheet based on the original package illustrations; service names remain real HTML button labels.
 
 ## Structure
 
 - `index.html`: storefront, service aisle, portfolio inquiry, receipt form, footer, native service dialog.
 - `services.html`: static, accessible full service menu; also works without JavaScript.
 - `src/services.json`: service names, packaging names and accurate service descriptions. Keep this synchronized with the static service menu when changing copy.
-- `src/main.js`: scroll-controlled camera, door hinges, service details, selection and email-draft flow.
+- `src/main.js`: scroll-controlled camera, door hinges, interactive counter products, CRT media lifecycle, service details, selection and email-draft flow.
+- `src/studio-media.json`: optional approved studio clip URL and accessible label. `featureVideo` stays `null` until a real clip is supplied; the main CRT shows its branded standby screen without requesting a nonexistent file.
 - `styles.css`: shared design, perspective scene, materials, responsive layouts and reduced-motion alternative.
 - `public/brand/`: the original user-supplied logos, preserved as uploaded.
 - `public/environment/`: optimized storefront/interior concept plates and subtle grain texture.
@@ -30,6 +31,14 @@ Vite explicitly builds `/` and `/services.html`. All images and fonts are self-h
 ## Entrance
 
 The front elevation has a doorway cutout. Two separate glass doors hinge inward while the camera travels in CSS perspective. The room is a rear plane 900px behind the facade, with independent floor/side layers and foreground products. Window posters use an original photographic paper material, translucent torn tape, slight print wear and separately masked glass reflections. They remain live HTML and sit within each pane; the glass does not duplicate the original background poster lettering. No exterior/interior crossfade. Scroll reverses the motion; “Come on in” follows the same path. Wheel, touch or navigation keys interrupt the guided entry. Header links and “Skip the entrance” bypass it. Reduced-motion uses a short static storefront and normal anchor navigation.
+
+## Counter and televisions
+
+The interior now has a wide photographed foreground counter, larger material-rich service packages and accurate contact shadows. Counter packages open the same service dialogs as the aisle. Phones use a horizontal counter browse so all seven remain reachable at a legible size. The camera arrives before the pinned section ends to allow time to interact. Transparent camera layers do not intercept the rear-plane controls; offscreen counter controls are inert.
+
+The large CRT replaces the former yellow welcome sign. Its glass contains a native video element and branded standby screen; the photographed cabinet, speaker, dials and mounting hardware remain in the environment. When the approved clip is supplied, put it in the site and set `featureVideo` in `src/studio-media.json` to its actual URL. The clip is muted, looping and inline, with native playback controls; it pauses when leaving the scene or browser tab. Reduced-motion users are not auto-played the clip. The video is letterboxed as needed to retain its own aspect ratio inside the CRT.
+
+The original smaller TV stays on the right with the supplied Momentum logo, scanlines and restrained static. “TV effects” pauses its noise and flicker. Effects respect reduced-motion preferences. No unprovided video, generated client work, or simulated working play button is displayed.
 
 ## Content and contact boundaries
 
@@ -52,7 +61,7 @@ For an existing system Chromium:
 PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium npm test
 ```
 
-Tests build and serve the actual production bundle on port 4175. They cover both routes at four widths, assets, anchors, all seven product dialogs, Escape/focus restoration, inquiry validation/encoding, stale-draft invalidation, reversible 3D entry, reduced motion, the no-JavaScript service menu and WCAG A/AA checks with axe.
+Tests build and serve the actual production bundle on port 4175. They cover both routes at four widths, assets, anchors, all seven product dialogs, Escape/focus restoration, inquiry validation/encoding, stale-draft invalidation, reversible 3D entry, reduced motion, the no-JavaScript service menu, all seven foreground counter actions, mobile counter browsing, CRT standby/effects controls and WCAG A/AA checks with axe.
 
 ## Deployment
 

@@ -58,12 +58,62 @@
         <div class="entrance-sticky">
           <div class="store-viewport">
             <div class="store-camera">
-              <div class="room-plane" aria-hidden="true">
+              <div
+                class="room-plane"
+                role="group"
+                inert
+                aria-label="Inside the Momentum bodega"
+              >
                 <div class="room-ceiling"><i></i><i></i></div>
                 <div class="room-back">
-                  <span class="room-welcome">GOOD TO<br />SEE YOU.</span>
-                  <div class="room-stock"></div>
-                  <p>INDEPENDENT CREATIVE STUDIO</p>
+                  <div
+                    class="room-feature-tv"
+                    role="group"
+                    aria-label="Momentum Studios main television"
+                  >
+                    <div class="feature-standby">
+                      <span class="tv-channel">MOMENTUM / CHANNEL 01</span>
+                      <img
+                        src="/brand/momentum-wordmark.png"
+                        alt="Momentum Studios"
+                        width="2160"
+                        height="708"
+                      />
+                      <span class="tv-signoff">ORIGINALITY IN MOTION.</span>
+                    </div>
+                    <video
+                      class="feature-video"
+                      muted
+                      loop
+                      playsinline
+                      controls
+                      preload="none"
+                      aria-label="Momentum Studios studio film"
+                      hidden
+                    ></video>
+                    <span class="scene-screen-glass" aria-hidden="true"></span>
+                  </div>
+                  <div
+                    class="room-brand-tv"
+                    role="img"
+                    aria-label="Momentum Studios logo on a small vintage television"
+                  >
+                    <img
+                      src="/brand/momentum-wordmark.png"
+                      alt=""
+                      width="2160"
+                      height="708"
+                    />
+                    <span class="brand-tv-noise" aria-hidden="true"></span>
+                  </div>
+                  <div
+                    class="room-stock"
+                    role="group"
+                    aria-label="Creative services on the counter"
+                  ></div>
+                  <span class="counter-swipe-hint" aria-hidden="true"
+                    >SWIPE THE COUNTER</span
+                  >
                 </div>
                 <div class="room-wall room-wall-left"></div>
                 <div class="room-wall room-wall-right"></div>
@@ -178,6 +228,16 @@
                 <path d="M12 3v18M5 14l7 7 7-7" /></svg></a
             ><span>CREATIVITY. NO EXPIRATION DATE.</span>
           </div>
+          <button
+            class="scene-effects-toggle"
+            type="button"
+            aria-pressed="true"
+            aria-label="Pause television static effects"
+            hidden
+          >
+            TV EFFECTS: ON
+          </button>
+          <p class="sr-only" id="studio-media-status" role="status"></p>
           <div class="entry-progress" aria-hidden="true"><i></i></div>
         </div>
       </section>
