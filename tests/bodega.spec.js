@@ -334,7 +334,13 @@ test("the complete room and seven-product row retain their proportions at every 
       expect(product.right).toBeLessThanOrEqual(geometry.width);
     }
     const bottoms = geometry.products.map((product) => product.bottom);
-    expect(Math.max(...bottoms) - Math.min(...bottoms)).toBeLessThan(1);
+    if (width <= 700 && height > width) {
+      expect(Math.max(...bottoms.slice(0, 4)) - Math.min(...bottoms.slice(0, 4))).toBeLessThan(1);
+      expect(Math.max(...bottoms.slice(4)) - Math.min(...bottoms.slice(4))).toBeLessThan(1);
+      expect(bottoms[4] - bottoms[0]).toBeGreaterThan(90);
+    } else {
+      expect(Math.max(...bottoms) - Math.min(...bottoms)).toBeLessThan(1);
+    }
   }
 });
 
@@ -351,11 +357,15 @@ test("every mobile counter product opens without swiping", async ({ page }) => {
   const packageBounds = await page.locator(".counter-product-art").evaluateAll(items =>
     items.map(item => {
       const rect = item.getBoundingClientRect();
-      return { left: rect.left, right: rect.right };
+      return { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom, width: rect.width };
     })
   );
-  for (let i = 1; i < packageBounds.length; i++) {
-    expect(packageBounds[i].left).toBeGreaterThanOrEqual(packageBounds[i - 1].right);
+  for (let i = 0; i < packageBounds.length; i++) {
+    expect(packageBounds[i].width).toBeGreaterThan(78);
+    for (let j = i + 1; j < packageBounds.length; j++) {
+      const a = packageBounds[i], b = packageBounds[j];
+      expect(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top).toBe(true);
+    }
   }
   for (const id of [
     "motion",
