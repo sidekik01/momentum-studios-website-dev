@@ -466,3 +466,19 @@ test("the manual booth opener reveals the form and moves focus to the first ques
   );
   await expect(page.getByRole("textbox", { name: "Your name" })).toBeFocused();
 });
+
+
+test("portrait mobile storefront fills the hero without letterboxing", async ({ page }) => {
+  for (const [width, height] of [[320, 740], [390, 844], [430, 932]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    await expect.poll(async () => page.locator(".store-viewport").evaluate(el => {
+      const scene = el.getBoundingClientRect();
+      const stage = document.querySelector(".entrance-sticky").getBoundingClientRect();
+      return scene.top <= stage.top + 1 && scene.bottom >= stage.bottom - 1
+        && scene.left <= stage.left + 1 && scene.right >= stage.right - 1;
+    })).toBe(true);
+    const ratio = await page.locator(".store-viewport").evaluate(el => el.clientWidth / el.clientHeight);
+    expect(ratio).toBeCloseTo(1672 / 941, 2);
+  }
+});
