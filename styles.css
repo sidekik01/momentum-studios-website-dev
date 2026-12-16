@@ -3996,3 +3996,15 @@ body:has(dialog[open]) {
   .entrance-invite { bottom: 12%; }
   .mobile-scene-subtitle { bottom: 4%; }
 }
+
+@media (max-width: 700px) and (orientation: portrait) {
+  /* Fit the service row to the visible counter within the full-height room crop. */
+  .room-stock {
+    left: 50%;
+    width: min(41%, 88vw);
+    height: min(18.5%, 30vw);
+    transform: translateX(-50%);
+  }
+  .counter-overview-hint { bottom: 19%; }
+  .scene-effects-toggle { bottom: 11%; }
+}

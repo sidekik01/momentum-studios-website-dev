@@ -16,7 +16,6 @@ let sceneVideoIsVisible = false;
 let entranceFrame = 0;
 let entranceTop = 0;
 let entranceTravel = 1;
-let sceneFittedWidth = 0;
 let sceneCoverWidth = 0;
 let portraitEntrance = false;
 
@@ -36,13 +35,10 @@ function renderEntrance() {
   const doorProgress = smoothstep(clamp((sceneProgress - 0.08) / 0.48));
   const travel = smoothstep(sceneProgress) * 1035;
   if (portraitEntrance) {
-    // Fill the phone at the street, then pull back to reveal the complete counter.
-    const reveal = smoothstep(clamp((sceneProgress - 0.25) / 0.53));
-    const width = sceneCoverWidth + (sceneFittedWidth - sceneCoverWidth) * reveal;
+    // Keep the photographic canvas covering the phone during the entire journey.
     const viewport = document.querySelector(".store-viewport");
-    viewport.style.width = `${width}px`;
-    viewport.style.height = `${width / (1672 / 941)}px`;
-    entrance.style.setProperty("--room-reveal", reveal.toFixed(4));
+    viewport.style.width = `${sceneCoverWidth}px`;
+    viewport.style.height = `${sceneCoverWidth / (1672 / 941)}px`;
   }
   const counterIsVisible =
     sceneProgress > 0.78 &&
@@ -79,7 +75,6 @@ function measureEntrance() {
   const viewport = document.querySelector(".store-viewport");
   const aspect = 1672 / 941;
   const fittedWidth = Math.min(stage.clientWidth, stage.clientHeight * aspect);
-  sceneFittedWidth = fittedWidth;
   sceneCoverWidth = Math.max(stage.clientWidth, stage.clientHeight * aspect);
   portraitEntrance = stage.clientWidth <= 700 && stage.clientHeight > stage.clientWidth;
   viewport.style.width = `${fittedWidth}px`;
