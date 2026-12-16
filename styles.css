@@ -4123,3 +4123,16 @@ body:has(dialog[open]) {
   .footer-bottom > span { order: 1; }
   .footer-bottom > a:first-child { order: 3; width: auto; margin-top: 8px; }
 }
+
+/* Enlarge the useful ATM face, omitting the unused lower pedestal. */
+.inventory-display { grid-template-columns: 1.5fr 0.85fr; gap: 5%; }
+.portfolio-atm { max-width: 800px; aspect-ratio: 1 / 1.2; overflow: hidden; }
+.atm-body { position: relative; width: 145%; left: -22.5%; }
+.atm-cabinet { filter: none; }
+.atm-standby strong { font-size: clamp(18px, 2.5vw, 35px); }
+@media (max-width: 700px) {
+  .inventory-display { grid-template-columns: 1fr; }
+  .portfolio-atm { width: 100%; max-width: none; }
+  .atm-standby strong { font-size: clamp(19px, 6vw, 29px); }
+  .atm-standby span { font-size: 7px; }
+}
