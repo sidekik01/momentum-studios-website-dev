@@ -4,11 +4,13 @@ from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 import base64, hashlib, math
 root=Path(__file__).resolve().parent.parent
-font=TTFont(root/'node_modules/@fontsource/anton/files/anton-latin-400-normal.woff')
+font=TTFont(root/'node_modules/@fontsource/knewave/files/knewave-latin-400-normal.woff')
 glyphs=font.getGlyphSet(); cmap=font.getBestCmap(); upm=font['head'].unitsPerEm
 logo=base64.b64encode((root/'public/brand/momentum-wordmark.png').read_bytes()).decode()
-def text(word,x,y,size,fill,center=True):
+def text(word,x,y,size,fill,center=True,max_width=None):
  advances=[font['hmtx'][cmap.get(ord(c),'space')][0] for c in word]
+ if max_width and sum(advances):
+  size=min(size,max_width*upm/sum(advances))
  w=sum(advances)*size/upm
  x=x-w/2 if center else x
  paths=[]
@@ -28,8 +30,8 @@ def label(title,sub,base,ink,y=110,tag='ORIGINAL GOODS',num='01',width=160):
  s=f'<rect x="{135-width/2}" y="{y}" width="{width}" height="155" fill="{base}"/>'
  s+=f'<image href="data:image/png;base64,{logo}" x="{135-width*.33}" y="{y+10}" width="{width*.66}" height="22"/>'
  s+=text('STUDIO SPECIAL',135,y+44,9,ink)
- for i,line in enumerate(title.split('|')):s+=text(line,135,y+83+i*37,36,ink)
- s+=text(sub,135,y+132,10,ink)+barcode(sub,99,y+140,72,10,ink)
+ for i,line in enumerate(title.split('|')):s+=text(line,135,y+83+i*37,36,ink,max_width=width-12)
+ s+=text(sub,135,y+132,10,ink,max_width=width-12)+barcode(sub,99,y+140,72,10,ink)
  return s
 specs=[
 ('motion','MOTION','VIDEO PRODUCTION','#f3cc2f','#cb2c20','can'),

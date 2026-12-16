@@ -13,7 +13,7 @@ npm run build
 npm run preview
 ```
 
-Vite explicitly builds `/` and `/services.html`. All images and fonts are self-hosted. The seven service packages are original SVG illustrations with outlined display lettering, transparent backgrounds, separate silhouettes, supplied Momentum branding and decorative proprietary barcodes. The exterior and interior are generated environmental concept artwork, **not portfolio or client work**.
+Vite explicitly builds `/` and `/services.html`. All images and fonts are self-hosted. Headlines and package lettering use Knewave, script accents use Yellowtail, and receipt/navigation details use DM Mono. The seven service packages are original SVG illustrations with outlined display lettering, transparent backgrounds, separate silhouettes, supplied Momentum branding and decorative proprietary barcodes. The exterior and interior are generated environmental concept artwork, **not portfolio or client work**.
 
 ## Structure
 

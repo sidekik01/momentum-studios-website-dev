@@ -15,8 +15,8 @@
     "vite": "^6.3.0"
   },
   "dependencies": {
-    "@fontsource/anton": "^5.3.1",
     "@fontsource/dm-mono": "^5.3.1",
-    "@fontsource/permanent-marker": "^5.3.1"
+    "@fontsource/knewave": "^5.3.1",
+    "@fontsource/yellowtail": "^5.3.1"
   }
 }
