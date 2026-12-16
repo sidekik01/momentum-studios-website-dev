@@ -4136,3 +4136,41 @@ body:has(dialog[open]) {
   .atm-standby strong { font-size: clamp(19px, 6vw, 29px); }
   .atm-standby span { font-size: 7px; }
 }
+/* Mobile retains the cropped face; desktop restores the complete cabinet. */
+.portfolio-atm { aspect-ratio: auto; overflow: visible; }
+.atm-face { position: relative; aspect-ratio: 1 / 1.2; overflow: hidden; }
+.portfolio-atm > .inventory-note { margin-top: 40px; }
+@media (min-width: 701px) {
+  .inventory-display { display: block; }
+  .portfolio-atm { width: min(100%, 640px); max-width: 640px; }
+  .atm-face { aspect-ratio: 1 / 1.934; }
+  .portfolio-atm > .inventory-note {
+    position: absolute;
+    left: 9%; top: 76%; width: 82%; height: 20%;
+    margin: 0; padding: 20px 24px;
+    transform: none;
+    background: #e7dfbc url('/environment/poster-paper.webp') center / cover;
+    background-blend-mode: multiply;
+    color: #21382e;
+    border: 6px solid #c6cfca88;
+    box-shadow: 2px 4px 5px #0008, inset 0 0 0 1px #f7fff6aa;
+  }
+  .portfolio-atm > .inventory-note .tape { display: none; }
+  .portfolio-atm > .inventory-note::before {
+    content: ""; position: absolute; inset: -4px; pointer-events: none;
+    background:
+      radial-gradient(circle at 7px 7px, #6c7775 1px, #c9d4cf 2px, #435552 3px, transparent 4px),
+      radial-gradient(circle at calc(100% - 7px) 7px, #6c7775 1px, #c9d4cf 2px, #435552 3px, transparent 4px),
+      radial-gradient(circle at 7px calc(100% - 7px), #6c7775 1px, #c9d4cf 2px, #435552 3px, transparent 4px),
+      radial-gradient(circle at calc(100% - 7px) calc(100% - 7px), #6c7775 1px, #c9d4cf 2px, #435552 3px, transparent 4px);
+  }
+  .portfolio-atm > .inventory-note::after {
+    content: ""; position: absolute; inset: -5px; pointer-events: none;
+    background: linear-gradient(115deg, transparent 20%, #fff5 21%, #fff1 35%, transparent 36% 70%, #f4ffff22 71%, transparent 83%);
+    border: 1px solid #effff688;
+  }
+  .portfolio-atm > .inventory-note h3 { font-size: clamp(20px, 2.1vw, 29px); margin: 8px 0; line-height: 1.07; }
+  .portfolio-atm > .inventory-note p { font-size: 12px; line-height: 1.4; margin: 8px 0; }
+  .portfolio-atm > .inventory-note .eyebrow { font-size: 12px; }
+  .inventory-side { max-width: 640px; margin: 25px auto 0; }
+}
