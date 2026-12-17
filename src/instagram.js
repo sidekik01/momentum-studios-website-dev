@@ -1,23 +1,8 @@
-const section = document.querySelector('.social-ceiling');
+const section = document.querySelector('.social-shelf');
 if (section) {
   const profileURL = 'https://www.instagram.com/momentumstudios.us/';
   const cards = [...section.querySelectorAll('[data-instagram-post]')];
   const status = section.querySelector('.social-feed-status');
-  const motion = section.querySelector('.social-motion-toggle');
-  const preference = matchMedia('(prefers-reduced-motion: reduce)');
-  let paused = preference.matches;
-  function updateMotion() {
-    section.classList.toggle('social-paused', paused);
-    motion.setAttribute('aria-pressed', String(paused));
-    motion.textContent = paused ? 'Resume gentle sway' : 'Pause gentle sway';
-  }
-  motion.addEventListener('click', () => { paused = !paused; updateMotion(); });
-  preference.addEventListener('change', () => { paused = preference.matches; updateMotion(); });
-  updateMotion();
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => section.classList.toggle('social-offscreen', !entries[0].isIntersecting));
-    observer.observe(section);
-  }
   async function loadFeed() {
     try {
       const response = await fetch('/api/instagram-feed', { signal: AbortSignal.timeout(10000) });
@@ -33,7 +18,8 @@ if (section) {
         if (!['instagram.com', 'www.instagram.com'].includes(permalink.hostname) || permalink.protocol !== 'https:' || image.protocol !== 'https:') return;
         const img = document.createElement('img');
         img.loading = 'lazy';
-        card.querySelector('.social-sign-face').append(img);
+        img.className = 'instagram-post-image';
+        card.querySelector('.social-box-face').append(img);
         img.src = image.href;
         img.alt = post.caption || `Momentum Studios Instagram post ${index + 1}`;
         img.hidden = false;

@@ -96,9 +96,9 @@ Clean-page embed mapping follows the labeled media list: hero videos 1–4 use V
 Local automated clean-page tests stub third-party responses to test the mappings, layout and controls deterministically. Hosted playback and provider domain-privacy permissions must be checked on the actual preview domain; this workspace’s network proxy does not allow direct requests to those media hosts.
 
 
-## Instagram hanging signs
+## Instagram shelf display
 
-The homepage places five square hanging signs before the closing footer: four post panels plus the studio’s Instagram handle. The store backdrop is blurred; the signs sway by less than half a degree, with a pause control and reduced-motion support. Mobile uses a two-column layout with the handle centered below.
+The homepage places five photographic square cardboard boxes on a shelf before the closing footer: four post-image faces plus the studio’s Instagram handle. A shared original box photograph supplies the worn corners, folded top and side depth; post images sit on its square printed front. The store backdrop is blurred. Mobile uses a two-column display with a shelf under each row and the handle centered below. The cartons remain still.
 
 `api/instagram-feed.js` is a Vercel Node function for the Instagram API with Instagram Login. Set `INSTAGRAM_ACCESS_TOKEN` to an authorized Professional-account token with media read access in Vercel’s **Preview** environment; optionally set `INSTAGRAM_USER_ID` (defaults to `me`) and `INSTAGRAM_API_VERSION` (defaults to `v22.0`). Never put the token in a `VITE_` variable, a frontend file, or chat. The server verifies the username is `momentumstudios.us`, sorts by publish time, returns four public post previews, uses reel thumbnails, and caches successful responses at the CDN for 15 minutes. Token renewal and provider permissions remain account setup responsibilities.
 
