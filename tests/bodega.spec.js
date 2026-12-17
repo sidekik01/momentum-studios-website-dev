@@ -1,6 +1,10 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
+test.beforeEach(async ({ page }) => {
+  await page.route('**/api/instagram-feed', route => route.fulfill({ json: { status:'unconfigured', posts:[] } }));
+});
+
 const productNames = [
   "Momentum Motion",
   "Content Crunch",

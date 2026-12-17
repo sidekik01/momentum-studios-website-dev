@@ -94,3 +94,12 @@ The clean contact form uses the screenshot's fields and prepares a reviewable em
 Clean-page embed mapping follows the labeled media list: hero videos 1–4 use Vimeo 1196368527, 1196148534, 1121221539 and 1124060312; Work 01/03/04 use Vimeo 933919894, 933917662 and 1196370108. Work 05 is the supplied Sirv Third Brake Light spin, Work 06 is YouTube Short c1JAIQffkwk, and Work 08 compares the two supplied Pixieset toolbox images. The comparison is operated by a native labeled range input for keyboard, pointer and touch. Provider embed HTML is normalized into typed configuration rather than injected into the page.
 
 Local automated clean-page tests stub third-party responses to test the mappings, layout and controls deterministically. Hosted playback and provider domain-privacy permissions must be checked on the actual preview domain; this workspace’s network proxy does not allow direct requests to those media hosts.
+
+
+## Instagram hanging signs
+
+The homepage places five square hanging signs before the closing footer: four post panels plus the studio’s Instagram handle. The store backdrop is blurred; the signs sway by less than half a degree, with a pause control and reduced-motion support. Mobile uses a two-column layout with the handle centered below.
+
+`api/instagram-feed.js` is a Vercel Node function for the Instagram API with Instagram Login. Set `INSTAGRAM_ACCESS_TOKEN` to an authorized Professional-account token with media read access in Vercel’s **Preview** environment; optionally set `INSTAGRAM_USER_ID` (defaults to `me`) and `INSTAGRAM_API_VERSION` (defaults to `v22.0`). Never put the token in a `VITE_` variable, a frontend file, or chat. The server verifies the username is `momentumstudios.us`, sorts by publish time, returns four public post previews, uses reel thumbnails, and caches successful responses at the CDN for 15 minutes. Token renewal and provider permissions remain account setup responsibilities.
+
+No Instagram source is connected yet. The section explicitly shows preview panels and links to the profile until an authorized feed is available; it does not fabricate posts or claim to show live content. The account’s public profile URL alone cannot supply a reliable auto-updating custom four-post feed. An existing feed provider may be adapted instead once its embed/API details are supplied. The Vite development/preview server does not run Vercel API functions; application tests mock the feed endpoint and separately exercise the server adapter.

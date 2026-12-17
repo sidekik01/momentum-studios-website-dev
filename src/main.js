@@ -1,3 +1,4 @@
+import './instagram.js';
 import services from "./services.json";
 import studioMedia from "./studio-media.json";
 
