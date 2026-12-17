@@ -19,6 +19,7 @@
     "@fontsource/dm-mono": "^5.3.1",
     "@fontsource/inter": "^5.3.2",
     "@fontsource/knewave": "^5.3.1",
-    "@fontsource/yellowtail": "^5.3.1"
+    "@fontsource/yellowtail": "^5.3.1",
+    "@vimeo/player": "^2.30.4"
   }
 }
