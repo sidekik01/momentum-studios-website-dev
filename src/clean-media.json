@@ -1,0 +1,94 @@
+{
+  "hero-1": {
+    "type": "video",
+    "src": null,
+    "poster": null,
+    "alt": "Momentum Studios production 1"
+  },
+  "hero-2": {
+    "type": "video",
+    "src": null,
+    "poster": null,
+    "alt": "Momentum Studios production 2"
+  },
+  "hero-3": {
+    "type": "video",
+    "src": null,
+    "poster": null,
+    "alt": "Momentum Studios production 3"
+  },
+  "hero-4": {
+    "type": "video",
+    "src": null,
+    "poster": null,
+    "alt": "Momentum Studios production 4"
+  },
+  "work-1": {
+    "type": "video",
+    "src": null,
+    "poster": null,
+    "alt": "Momentum Studios selected work 1"
+  },
+  "work-2": {
+    "type": "image",
+    "src": null,
+    "poster": null,
+    "alt": "Momentum Studios selected work 2"
+  },
+  "work-3": {
+    "type": "video",
+    "src": null,
+    "poster": null,
+    "alt": "Momentum Studios selected work 3"
+  },
+  "work-4": {
+    "type": "video",
+    "src": null,
+    "poster": null,
+    "alt": "Momentum Studios selected work 4"
+  },
+  "work-5": {
+    "type": "image",
+    "src": null,
+    "poster": null,
+    "alt": "Momentum Studios selected work 5"
+  },
+  "work-6": {
+    "type": "video",
+    "src": null,
+    "poster": null,
+    "alt": "Momentum Studios selected work 6"
+  },
+  "work-7": {
+    "type": "image",
+    "src": null,
+    "poster": null,
+    "alt": "Momentum Studios selected work 7"
+  },
+  "work-8": {
+    "type": "image",
+    "src": null,
+    "poster": null,
+    "alt": "Momentum Studios selected work 8"
+  },
+  "team-jennifer": {
+    "type": "image",
+    "src": null,
+    "alt": "Jennifer \u2014 Momentum Studios"
+  },
+  "team-christopher": {
+    "type": "image",
+    "src": null,
+    "alt": "Christopher \u2014 Momentum Studios"
+  },
+  "team-brady": {
+    "type": "image",
+    "src": null,
+    "alt": "Brady \u2014 Momentum Studios"
+  },
+  "team-jessica": {
+    "type": "image",
+    "src": null,
+    "alt": "Jessica \u2014 Momentum Studios"
+  }
+}

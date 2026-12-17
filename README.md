@@ -80,3 +80,12 @@ Aisle 02 uses an original photographic vintage ATM cabinet with a separate HTML 
 Aisle 02 now returns to a photographic store interior. Independent shelf, backdrop and ATM planes create a reversible scroll-controlled approach, ending on the complete ATM and its hanging paper note on mobile and desktop. A skip link jumps to the usable display; keyboard focus also brings the machine forward. Reduced motion and no-JavaScript browsing show the full-size ATM directly without a long pinned journey.
 
 The Aisle 01 service shelving sits over an original worn black-and-white checkerboard floor texture. The ATM approach uses a continuous environment photograph, with a dedicated portrait composition for mobile and overscan around the back plane to cover the viewport throughout camera travel. Disconnected foreground strips have been removed.
+
+
+## Clean Pixieset reference page
+
+`/clean/` reproduces the eight supplied A–H desktop screenshots as native responsive HTML, with isolated `src/clean.css` and `src/clean.js`. It preserves their copy, order, cream/black/teal palette, media arrangements, typography treatment, and one-time section fade-ins. Mobile adapts the same content without horizontal overflow. The bodega and Services footers link to this page, and the clean footer links back. No live Pixieset configuration is changed.
+
+Actual media remains intentionally unassigned. Put approved image/video files in `public/clean/` and edit `src/clean-media.json`: `hero-1`–`hero-4` map to the four opening cards, `work-1`–`work-8` follow the reference collage in reading order, and the four `team-...` entries map to the named portraits. Use `type: "image"` or `"video"`, a public `src` such as `/clean/project.mp4`, a descriptive `alt`, and optional video `poster`. Videos keep native playback controls, do not autoplay, and pause offscreen or in hidden tabs. Empty sources show labeled placeholders rather than fabricated portfolio material.
+
+The clean contact form uses the screenshot's fields and prepares a reviewable email draft to hello@momentumstudios.us. It does not send through a backend or claim successful delivery. Without JavaScript, its mailto action and visible page copy remain available. The replica preserves the reference's white-on-teal text treatment; its automated accessibility test covers semantics and labels rather than asserting color-contrast conformance.
