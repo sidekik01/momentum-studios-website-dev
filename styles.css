@@ -4364,3 +4364,30 @@ body:has(dialog[open]) {
   color:#20251b; font:italic 700 1.6cqw/1 "Arial Narrow",Arial,sans-serif;
   letter-spacing:-.06em; transform:rotate(-1deg); mix-blend-mode:multiply;
 }
+/* Fixed ATM and aisle geometry; the shared camera supplies both zooms. */
+.aisle-stage { perspective:none; }
+.aisle-camera {
+  transform-style:flat;
+  transform-origin:0 0;
+  transform:translate(var(--atm-x, 0px), var(--atm-y, 0px)) scale(var(--atm-zoom, 1));
+}
+.aisle-backdrop { inset:0; transform:none; }
+.aisle-atm-plane { transform:none; }
+.aisle-atm-plane .portfolio-atm { filter:none; isolation:isolate; }
+.aisle-atm-plane .portfolio-atm::after {
+  content:""; position:absolute; left:-10%; bottom:-1.5%; width:120%; height:3%; z-index:-1;
+  background:radial-gradient(ellipse,#10180bd9,transparent 70%); filter:blur(2px); pointer-events:none;
+}
+.aisle-journey[data-animated="true"] { height:400svh; }
+.aisle-journey[data-animated="true"] .portfolio-atm {
+  top:39%; width:calc(100svh * .46 / 1.934);
+  transform:translateX(-50%);
+}
+.aisle-journey[data-animated="true"] .inventory-note .eyebrow { font-size:2.8cqw; }
+.aisle-journey[data-animated="true"] .inventory-note h3 { font-size:5.2cqw; }
+.aisle-journey[data-animated="true"] .inventory-note p { font-size:2.9cqw; }
+.aisle-journey[data-animated="true"] .inventory-note a { font-size:2.8cqw; }
+.aisle-skip { top:calc(var(--header-height) + 8px); }
+@media(prefers-reduced-motion:reduce) {
+  .aisle-camera { transform:none; }
+}

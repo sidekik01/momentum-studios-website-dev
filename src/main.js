@@ -1,3 +1,4 @@
+import { computeATMCamera } from './atm-camera.js';
 import './instagram.js';
 import services from "./services.json";
 import studioMedia from "./studio-media.json";
@@ -481,39 +482,50 @@ if (portfolioVideo && studioMedia.portfolioVideo) {
   });
 }
 
-// Walk through independently layered shelves to the ATM, with a dwell at arrival.
+// A fixed store composition, viewed through a shared camera with two dwell points.
 const aisleJourney = document.querySelector('.aisle-journey');
 if (aisleJourney) {
   let aisleFrame = 0;
   const aisleCamera = aisleJourney.querySelector('.aisle-camera');
   const aisleStage = aisleJourney.querySelector('.aisle-stage');
+  const hint = aisleJourney.querySelector('.aisle-walk-hint');
   function renderAisle() {
     aisleFrame = 0;
-    aisleJourney.dataset.animated = String(!motionPreference.matches);
-    const headerHeight = document.querySelector('.site-header').offsetHeight;
+    const animated = !motionPreference.matches;
+    aisleJourney.dataset.animated = String(animated);
     const travel = Math.max(1, aisleJourney.offsetHeight - aisleStage.offsetHeight);
-    const progress = motionPreference.matches ? 1 : clamp((scrollY - (aisleJourney.getBoundingClientRect().top + scrollY)) / travel / 0.8);
-    aisleCamera.style.setProperty('--aisle-z', `${smoothstep(progress) * 650}px`);
-    aisleJourney.dataset.arrived = String(progress >= 0.99);
-    aisleJourney.querySelector('.aisle-walk-hint').style.opacity = String(1 - progress);
+    const top = aisleJourney.getBoundingClientRect().top + scrollY;
+    const progress = clamp((scrollY - top) / travel);
+    const camera = animated ? computeATMCamera(progress, {
+      width: aisleStage.clientWidth,
+      height: aisleStage.clientHeight,
+      headerHeight: document.querySelector('.site-header').offsetHeight,
+    }) : { scale:1, x:0, y:0, phase:'full' };
+    aisleCamera.style.setProperty('--atm-zoom', camera.scale.toFixed(5));
+    aisleCamera.style.setProperty('--atm-x', `${camera.x.toFixed(3)}px`);
+    aisleCamera.style.setProperty('--atm-y', `${camera.y.toFixed(3)}px`);
+    aisleJourney.dataset.view = camera.phase;
+    aisleJourney.dataset.arrived = String(!animated || progress >= .32);
+    hint.textContent = camera.phase === 'full' ? 'TAKE A LOOK. SCROLL ON FOR A CLOSER VIEW.' : camera.phase === 'screen' ? 'ORIGINAL WORK. UP CLOSE.' : 'AISLE 02 · KEEP GOING. GOOD WORK AHEAD.';
   }
   function scheduleAisle() { if (!aisleFrame) aisleFrame = requestAnimationFrame(renderAisle); }
-  function arriveAtATM(event) {
-    event?.preventDefault();
-    const headerHeight = document.querySelector('.site-header').offsetHeight;
-    const destination = aisleJourney.getBoundingClientRect().top + scrollY + (aisleJourney.offsetHeight - aisleStage.offsetHeight) * 0.83;
-    if (!motionPreference.matches) scrollTo({ top: destination, behavior: 'instant' });
-    scheduleAisle();
+  function showATMView(progress) {
+    if (!motionPreference.matches) {
+      scrollTo({ top: aisleJourney.getBoundingClientRect().top + scrollY + (aisleJourney.offsetHeight - aisleStage.offsetHeight) * progress, behavior:'instant' });
+    }
+    renderAisle();
   }
   aisleJourney.querySelector('.aisle-skip').addEventListener('click', event => {
-    arriveAtATM(event);
-    aisleJourney.querySelector('.inventory-note a').focus({ preventScroll: true });
+    event.preventDefault();
+    showATMView(.41);
+    aisleJourney.querySelector('.inventory-note a').focus({ preventScroll:true });
   });
-  aisleJourney.querySelector('.portfolio-atm').addEventListener('focusin', () => {
-    if (aisleJourney.dataset.arrived !== 'true') arriveAtATM();
+  aisleJourney.querySelector('.portfolio-atm').addEventListener('focusin', event => {
+    if (event.target.closest('.inventory-note')) showATMView(.41);
+    else if (event.target.closest('.atm-screen')) showATMView(.90);
   });
-  addEventListener('scroll', scheduleAisle, { passive: true });
-  addEventListener('resize', scheduleAisle, { passive: true });
+  addEventListener('scroll', scheduleAisle, { passive:true });
+  addEventListener('resize', scheduleAisle, { passive:true });
   motionPreference.addEventListener('change', scheduleAisle);
   scheduleAisle();
 }

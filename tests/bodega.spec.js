@@ -507,7 +507,7 @@ test("portrait mobile storefront and interior fill the hero without letterboxing
   }
 });
 
-test('Aisle 02 approaches a full ATM on mobile and desktop, reverses, and can be skipped', async ({ page }) => {
+test('Aisle 02 holds full-machine and screen views on mobile and desktop, reverses, and can be skipped', async ({ page }) => {
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
@@ -516,8 +516,7 @@ test('Aisle 02 approaches a full ATM on mobile and desktop, reverses, and can be
         document.documentElement.style.scrollBehavior = 'auto';
         const journey = document.querySelector('.aisle-journey');
         const stage = document.querySelector('.aisle-stage');
-        const header = document.querySelector('.site-header');
-        scrollTo(0, journey.getBoundingClientRect().top + scrollY - header.offsetHeight + (journey.offsetHeight - stage.offsetHeight) * progress);
+        scrollTo(0, journey.getBoundingClientRect().top + scrollY + (journey.offsetHeight - stage.offsetHeight) * progress);
       }, progress);
       await page.waitForTimeout(100);
     };
@@ -535,16 +534,50 @@ test('Aisle 02 approaches a full ATM on mobile and desktop, reverses, and can be
     }
     await move(0);
     const distantHeight = await page.locator('#atm-display').evaluate(el => el.getBoundingClientRect().height);
-    await move(.9);
+    await move(.36);
+    await expect(page.locator('.aisle-journey')).toHaveAttribute('data-view', 'full');
+    const fullTransform = await page.locator('.aisle-camera').evaluate(el => getComputedStyle(el).transform);
+    const fullHeight = await page.locator('#atm-display').evaluate(el => el.getBoundingClientRect().height);
+    await expect(page.locator('#atm-display .inventory-note')).toBeInViewport();
+    const fullFits = await page.locator('.atm-face').evaluate(el => {
+      const rect = el.getBoundingClientRect();
+      return rect.top >= document.querySelector('.site-header').offsetHeight && rect.bottom <= innerHeight + 1
+        && rect.left >= 0 && rect.right <= innerWidth;
+    });
+    expect(fullFits).toBe(true);
+    await move(.46);
+    await expect(page.locator('.aisle-camera')).toHaveCSS('transform', fullTransform);
+    await move(.85);
+    await expect(page.locator('.aisle-journey')).toHaveAttribute('data-view', 'screen');
+    const closeTransform = await page.locator('.aisle-camera').evaluate(el => getComputedStyle(el).transform);
+    await move(.94);
+    await expect(page.locator('.aisle-camera')).toHaveCSS('transform', closeTransform);
+    await expect(page.locator('.aisle-backdrop')).toHaveCSS('transform', 'none');
+    await expect(page.locator('.aisle-atm-plane')).toHaveCSS('transform', 'none');
+    // The screen, ATM header, keypad and card reader remain in the close-up.
+    const closeFits = await page.locator('.atm-cabinet').evaluate(el => {
+      const rect = el.getBoundingClientRect();
+      const header = document.querySelector('.site-header').offsetHeight;
+      return rect.left + rect.width * .25 >= 0 && rect.left + rect.width * .75 <= innerWidth
+        && rect.top + rect.height * .03 >= header && rect.top + rect.height * .61 <= innerHeight;
+    });
+    expect(closeFits).toBe(true);
+    const screen = await page.locator('.atm-screen').boundingBox();
+    expect(screen.x).toBeGreaterThanOrEqual(0);
+    expect(screen.x + screen.width).toBeLessThanOrEqual(width);
+    expect(screen.y + screen.height).toBeLessThanOrEqual(900);
     await expect(page.locator('.aisle-journey')).toHaveAttribute('data-arrived', 'true');
     const height = await page.locator('#atm-display').evaluate(el => el.getBoundingClientRect().height);
     expect(height).toBeGreaterThan(distantHeight * 1.5);
-    await expect(page.locator('#atm-display .inventory-note')).toBeVisible();
+    expect(height).toBeGreaterThan(fullHeight * 1.25);
+    await move(.41);
+    await expect(page.locator('.aisle-journey')).toHaveAttribute('data-view', 'full');
     await move(0);
     await expect(page.locator('.aisle-journey')).toHaveAttribute('data-arrived', 'false');
     await page.locator('.aisle-skip').click();
     await expect(page.locator('.aisle-journey')).toHaveAttribute('data-arrived', 'true');
     await expect(page.locator('#atm-display .inventory-note a')).toBeFocused();
+    await expect(page.locator('.aisle-journey')).toHaveAttribute('data-view', 'full');
   }
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/#work');
