@@ -4286,3 +4286,31 @@ body:has(dialog[open]) {
   .room-stock { left: 50%; width: 94vw; transform: translateX(-50%); }
   .room-stock .counter-product-art { width: 100%; height: auto; bottom: -0.5vw; }
 }
+
+/* Worn floor under the service shelving, with readable paper notices. */
+.creative-aisle {
+  background: #4c4940 url('/environment/worn-checker-floor.webp') top left / 720px 720px repeat;
+}
+.aisle-heading > div:not(.aisle-originality-note) {
+  background: #f0e8d4 url('/environment/poster-paper.webp') center / cover;
+  background-blend-mode: multiply;
+  padding: 24px;
+  box-shadow: 2px 4px 5px #13191166;
+}
+.aisle-footnote {
+  background: #f0e8d4;
+  padding: 14px;
+  color: #24382d;
+}
+/* One continuous photographic aisle replaces the disconnected side strips. */
+.aisle-backdrop { inset: -25%; }
+@media (max-width: 700px) and (orientation: portrait) {
+  .aisle-backdrop { background-image: url('/environment/atm-aisle-mobile.webp'); }
+  .creative-aisle { background-size: 480px 480px; }
+  .aisle-heading > div:not(.aisle-originality-note) { padding: 20px; }
+}
+
+/* Continue the aisle photograph beneath the transparent navigation. */
+.aisle-stage { top: 0; height: 100svh; }
+.aisle-journey { height: 100svh; }
+.aisle-journey[data-animated="true"] { height: 250svh; }

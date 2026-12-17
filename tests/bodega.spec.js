@@ -518,6 +518,18 @@ test('Aisle 02 approaches a full ATM on mobile and desktop, reverses, and can be
       await page.waitForTimeout(100);
     };
     await move(0);
+    expect(await page.locator('.aisle-near').count()).toBe(0);
+    for (const progress of [0, .45, .9]) {
+      await move(progress);
+      const covers = await page.locator('.aisle-backdrop').evaluate(el => {
+        const image = el.getBoundingClientRect();
+        const stage = document.querySelector('.aisle-stage').getBoundingClientRect();
+        return image.top <= stage.top + 1 && image.bottom >= stage.bottom - 1
+          && image.left <= stage.left + 1 && image.right >= stage.right - 1;
+      });
+      expect(covers).toBe(true);
+    }
+    await move(0);
     const distantHeight = await page.locator('#atm-display').evaluate(el => el.getBoundingClientRect().height);
     await move(.9);
     await expect(page.locator('.aisle-journey')).toHaveAttribute('data-arrived', 'true');

@@ -78,3 +78,5 @@ Aisle 02 uses an original photographic vintage ATM cabinet with a separate HTML 
 
 
 Aisle 02 now returns to a photographic store interior. Independent shelf, backdrop and ATM planes create a reversible scroll-controlled approach, ending on the complete ATM and its hanging paper note on mobile and desktop. A skip link jumps to the usable display; keyboard focus also brings the machine forward. Reduced motion and no-JavaScript browsing show the full-size ATM directly without a long pinned journey.
+
+The Aisle 01 service shelving sits over an original worn black-and-white checkerboard floor texture. The ATM approach uses a continuous environment photograph, with a dedicated portrait composition for mobile and overscan around the back plane to cover the viewport throughout camera travel. Disconnected foreground strips have been removed.

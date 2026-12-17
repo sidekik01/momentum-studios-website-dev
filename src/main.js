@@ -491,7 +491,7 @@ if (aisleJourney) {
     aisleJourney.dataset.animated = String(!motionPreference.matches);
     const headerHeight = document.querySelector('.site-header').offsetHeight;
     const travel = Math.max(1, aisleJourney.offsetHeight - aisleStage.offsetHeight);
-    const progress = motionPreference.matches ? 1 : clamp((scrollY - (aisleJourney.getBoundingClientRect().top + scrollY - headerHeight)) / travel / 0.8);
+    const progress = motionPreference.matches ? 1 : clamp((scrollY - (aisleJourney.getBoundingClientRect().top + scrollY)) / travel / 0.8);
     aisleCamera.style.setProperty('--aisle-z', `${smoothstep(progress) * 650}px`);
     aisleJourney.dataset.arrived = String(progress >= 0.99);
     aisleJourney.querySelector('.aisle-walk-hint').style.opacity = String(1 - progress);
@@ -500,7 +500,7 @@ if (aisleJourney) {
   function arriveAtATM(event) {
     event?.preventDefault();
     const headerHeight = document.querySelector('.site-header').offsetHeight;
-    const destination = aisleJourney.getBoundingClientRect().top + scrollY - headerHeight + (aisleJourney.offsetHeight - aisleStage.offsetHeight) * 0.83;
+    const destination = aisleJourney.getBoundingClientRect().top + scrollY + (aisleJourney.offsetHeight - aisleStage.offsetHeight) * 0.83;
     if (!motionPreference.matches) scrollTo({ top: destination, behavior: 'instant' });
     scheduleAisle();
   }
