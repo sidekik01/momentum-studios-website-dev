@@ -4314,3 +4314,14 @@ body:has(dialog[open]) {
 .aisle-stage { top: 0; height: 100svh; }
 .aisle-journey { height: 100svh; }
 .aisle-journey[data-animated="true"] { height: 250svh; }
+/* Dim only the physical floor, leaving the notices and products at full brightness. */
+.creative-aisle {
+  background-image: linear-gradient(rgb(0 0 0 / 35%), rgb(0 0 0 / 35%)), url('/environment/worn-checker-floor.webp');
+}
+/* Bring the desktop aisle walls in around the ATM, matching the mobile composition. */
+@media (min-width: 701px) {
+  .aisle-backdrop {
+    background-image: url('/environment/atm-aisle.webp');
+    background-position: center;
+  }
+}
