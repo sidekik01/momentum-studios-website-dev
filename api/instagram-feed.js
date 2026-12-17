@@ -24,7 +24,7 @@ export async function loadInstagramFeed({ accessToken, userId = 'me', version = 
     const time = Date.parse(item.timestamp);
     if (!permalink || !image || !Number.isFinite(time) || !['instagram.com', 'www.instagram.com'].includes(new URL(permalink).hostname)) return null;
     return { id: String(item.id), caption: String(item.caption || '').slice(0, 240), image, permalink, timestamp: new Date(time).toISOString(), type: item.media_type };
-  }).filter(Boolean).sort((a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp)).slice(0, 4);
+  }).filter(Boolean).sort((a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp)).slice(0, 3);
   return { status: posts.length ? 'ready' : 'empty', username: profile, posts };
 }
 

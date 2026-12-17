@@ -8,7 +8,7 @@ if (section) {
       const response = await fetch('/api/instagram-feed', { signal: AbortSignal.timeout(10000) });
       if (!response.ok) throw new Error('Feed unavailable');
       const feed = await response.json();
-      const posts = Array.isArray(feed.posts) ? feed.posts.slice(0, 4) : [];
+      const posts = Array.isArray(feed.posts) ? feed.posts.slice(0, 3) : [];
       if (!posts.length) return;
       cards.forEach((card, index) => {
         const post = posts[index];
