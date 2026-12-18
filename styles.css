@@ -4467,3 +4467,14 @@ body:has(dialog[open]) {
   z-index:5; transform:translateZ(1px); pointer-events:none;
 }
 .door-right .door-frame-art { transform:translateZ(1px) scaleX(-1); }
+
+/* Mobile door-glass display: two physical posters on each moving leaf. */
+.door-mobile-posters { display:none; }
+@media (max-width:700px) and (orientation:portrait) {
+  .door-mobile-posters {
+    position:absolute; left:12.5%; right:12.5%; bottom:19.8%;
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4.5%; align-items:end;
+    z-index:2; transform:translateZ(-.5px); pointer-events:none;
+  }
+  .mobile-door-poster { display:block; width:100%; height:auto; aspect-ratio:4 / 5; overflow:hidden; }
+}
