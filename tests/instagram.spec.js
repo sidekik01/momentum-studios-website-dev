@@ -33,6 +33,7 @@ test('Instagram shelf boxes render three posts and the handle before the goodbye
     expect(geometry.overflow).toBe(false);
     await expect(page.locator('[data-instagram-post]')).toHaveCount(3);
     await expect(page.locator('.social-scene-photo')).toHaveCount(1);
+    await expect(page.getByAltText('Instagram Posts', {exact:true})).toBeVisible();
     const scroller = page.locator('.social-shelf-scroller');
     if(width === 390) {
       expect(await scroller.evaluate(el => el.scrollWidth > el.clientWidth)).toBe(true);

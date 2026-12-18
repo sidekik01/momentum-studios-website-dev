@@ -18,14 +18,13 @@ let sceneVideoIsVisible = false;
 let entranceFrame = 0;
 let entranceTop = 0;
 let entranceTravel = 1;
-let sceneCoverWidth = 0;
-let portraitEntrance = false;
 
 const clamp = (value, min = 0, max = 1) => Math.max(min, Math.min(max, value));
 const smoothstep = (value) => value * value * (3 - 2 * value);
 
-// The camera travels through an opening in the facade. The doors hinge in 3D;
-// the room lives 1035px behind the exterior, rather than being cross-faded in.
+// Project the storefront and rear room separately using the same camera depth.
+// Keeping clipped artwork out of a shared 3D surface prevents stale browser
+// compositor clips during slow reversals. Only the hinged doors need local 3D.
 function renderEntrance() {
   entranceFrame = 0;
   if (!entrance || !camera) return;
@@ -36,12 +35,6 @@ function renderEntrance() {
   const sceneProgress = clamp(progress / 0.78);
   const doorProgress = smoothstep(clamp((sceneProgress - 0.08) / 0.48));
   const travel = smoothstep(sceneProgress) * 1035;
-  if (portraitEntrance) {
-    // Keep the photographic canvas covering the phone during the entire journey.
-    const viewport = document.querySelector(".store-viewport");
-    viewport.style.width = `${sceneCoverWidth}px`;
-    viewport.style.height = `${sceneCoverWidth / (1672 / 941)}px`;
-  }
   const counterIsVisible =
     sceneProgress > 0.78 &&
     scrollY < entranceTop + entrance.offsetHeight - innerHeight * 0.25;
@@ -50,6 +43,10 @@ function renderEntrance() {
   entrance.dataset.inside = String(counterIsVisible);
   updateSceneVideoVisibility(counterIsVisible);
   camera.style.setProperty("--camera-z", `${travel.toFixed(2)}px`);
+  camera.style.setProperty("--facade-scale", (1100 / (1100 - travel)).toFixed(6));
+  camera.style.setProperty("--room-scale", (1100 / (2135 - travel)).toFixed(6));
+  camera.style.setProperty("--room-edge", `${(20 * sceneProgress * (1 - sceneProgress)).toFixed(3)}%`);
+  camera.style.setProperty("--door-perspective", `${(1100 - travel).toFixed(2)}px`);
   camera.style.setProperty(
     "--door-angle",
     `${(doorProgress * 106).toFixed(2)}deg`,
@@ -77,8 +74,6 @@ function measureEntrance() {
   const viewport = document.querySelector(".store-viewport");
   const aspect = 1672 / 941;
   const fittedWidth = Math.max(stage.clientWidth, stage.clientHeight * aspect);
-  sceneCoverWidth = Math.max(stage.clientWidth, stage.clientHeight * aspect);
-  portraitEntrance = stage.clientWidth <= 700 && stage.clientHeight > stage.clientWidth;
   viewport.style.width = `${fittedWidth}px`;
   viewport.style.height = `${fittedWidth / aspect}px`;
   entrance.style.setProperty("--scene-height", `${fittedWidth / aspect}px`);

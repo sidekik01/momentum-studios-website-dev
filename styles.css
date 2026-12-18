@@ -169,26 +169,26 @@ button img {
   aspect-ratio: 1672 / 941;
   transform: translate(-50%, -50%);
   container-type: inline-size;
-  perspective: 1100px;
-  perspective-origin: 50% 65%;
+  /* A backing photograph covers the doorway edges throughout the push. */
+  background: #51452e url("/environment/interior-counter.webp") center/cover no-repeat;
+  perspective: none;
   overflow: hidden;
 }
 .store-camera {
   position: absolute;
   inset: 0;
-  transform-style: preserve-3d;
-  transform: translateZ(var(--camera-z, 0px));
+  /* Flat photographic layers avoid stale near-camera compositor clipping. */
+  transform-style: flat;
+  transform: none;
   transform-origin: 50% 65%;
-  will-change: transform;
 }
 .facade-plane {
   position: absolute;
   inset: 0;
-  transform: translateZ(0);
-  /* Keep clipped artwork in the camera's 3D context when reversing out.
-     Flattening this plane leaves a stale compositor clip after the zoom. */
-  transform-style: preserve-3d;
-  backface-visibility: hidden;
+  transform: scale(var(--facade-scale, 1));
+  transform-origin: 50% 65%;
+  transform-style: flat;
+  backface-visibility: visible;
   visibility: var(--facade-visibility, visible);
 }
 .facade-image {
@@ -460,6 +460,11 @@ button img {
   top: 42%;
   width: 20%;
   height: 49%;
+  transform: scale(var(--facade-scale, 1));
+  /* Canvas origin (50%,65%) expressed within the doorway bounds. */
+  transform-origin: 50% 46.938776%;
+  perspective: var(--door-perspective, 1100px);
+  perspective-origin: 50% 46.938776%;
   transform-style: preserve-3d;
   visibility: var(--facade-visibility, visible);
 }
@@ -557,8 +562,14 @@ button img {
 .room-plane {
   position: absolute;
   inset: 0;
-  transform: translateZ(-1035px);
-  transform-style: preserve-3d;
+  transform: scale(var(--room-scale, .515222));
+  transform-origin: 50% 65%;
+  transform-style: flat;
+  /* Blend the rear photograph into its overscan backing, avoiding hard edges
+     where the doorway reveals more ceiling or floor than the rear plane. */
+  mask-image: linear-gradient(to right, transparent, #000 var(--room-edge, 0%), #000 calc(100% - var(--room-edge, 0%)), transparent),
+    linear-gradient(to bottom, transparent, #000 var(--room-edge, 0%), #000 calc(100% - var(--room-edge, 0%)), transparent);
+  mask-composite: intersect;
   background: #e3d8b5;
 }
 .room-back {
@@ -2502,7 +2513,7 @@ body:has(dialog[open]) {
     height: 100svh;
   }
   .store-camera {
-    transform: translateZ(0);
+    transform: none;
   }
   .entry-progress {
     display: none;
@@ -2510,7 +2521,7 @@ body:has(dialog[open]) {
 }
 @media (prefers-reduced-motion: reduce) and (max-width: 1000px) {
   .store-camera {
-    transform: translateZ(0);
+    transform: none;
   }
 }
 @media print {
@@ -2900,7 +2911,7 @@ body:has(dialog[open]) {
 .store-camera {
   left: 0;
   width: 100%;
-  transform: translateZ(var(--camera-z, 0px));
+  transform: none;
 }
 .room-stock {
   overflow: visible;
@@ -3063,7 +3074,7 @@ body:has(dialog[open]) {
 }
 @media (prefers-reduced-motion: reduce) {
   .store-camera {
-    transform: translateZ(0);
+    transform: none;
   }
 }
 
@@ -4394,3 +4405,6 @@ body:has(dialog[open]) {
 @media(prefers-reduced-motion:reduce) {
   .aisle-camera { transform:none; }
 }
+
+/* Replace only the shelf ticket; preserve the surrounding original artwork. */
+.social-shelf-label { position:absolute; inset:0; width:100%; height:100%; clip-path:inset(72.5% 44.3% 22.5% 42%); pointer-events:none; }
