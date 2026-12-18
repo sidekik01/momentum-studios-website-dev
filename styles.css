@@ -3945,26 +3945,10 @@ body:has(dialog[open]) {
   letter-spacing: 0;
 }
 .right-poster strong { font-size: 1.9cqw; line-height: 1.12; }
-.mobile-door-original { display: none; }
 @media (max-width: 700px) and (orientation: portrait) {
   /* Visible inside the central crop, attached to the actual hinged glass. */
   .door-sticker { top: 47%; font-size: 1.25cqw; padding: 8% 3%; }
   .door-hours { display: none; }
-  .mobile-door-original {
-    display: block;
-    position: absolute;
-    top: 48%;
-    left: 15%;
-    width: 75%;
-    padding: 8% 4%;
-    background: #df7896 url("/environment/poster-paper.webp") center / cover;
-    background-blend-mode: multiply;
-    color: #183882;
-    transform: rotate(2deg);
-    font: 0.85cqw/1.2 var(--display);
-    text-align: center;
-    box-shadow: 1px 2px 2px #0006;
-  }
   .storefront-trademark { font-size: 10px; }
 }
 .storefront-trademark { transform: translateY(-0.8em); }
@@ -4459,4 +4443,11 @@ body:has(dialog[open]) {
 
 @media (max-width:700px) and (orientation:portrait) {
   .entrance-scroll-hint { bottom:110px; }
+}
+
+/* Green daily special sits beside Campaigns, with the same photographic glass. */
+.facade-builder-poster {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:contain;
+  clip-path:polygon(17.4% 55.5%, 27.9% 55.5%, 27.9% 76.6%, 17.4% 76.6%);
+  pointer-events:none;
 }
