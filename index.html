@@ -56,6 +56,7 @@
         aria-label="Welcome to the Momentum bodega"
       >
         <div class="entrance-sticky">
+          <h1 class="sr-only">Momentum Studios. Independent creative studio.</h1>
           <p class="mobile-scene-subtitle">
             Independent creative studio.<br />Building originality.
           </p>
@@ -131,8 +132,10 @@
                   height="941"
                   fetchpriority="high"
                 />
-                <img class="facade-window-image" src="/environment/storefront-right-window.webp"
-                  alt="" width="1672" height="941" fetchpriority="high" />
+                <img class="facade-left-window-image" src="/environment/storefront-window-posters.webp"
+                  alt="Weathered Campaigns Made to Order poster on the left window." width="1672" height="941" fetchpriority="high" />
+                <img class="facade-window-image" src="/environment/storefront-window-posters.webp"
+                  alt="Weathered Original Ideas 99 cents and Ice Cold B-roll posters on the right window." width="1672" height="941" fetchpriority="high" />
                 <div class="painted-sign">
                   <img
                     src="/brand/momentum-horizontal.png"
@@ -148,13 +151,6 @@
                     height="708"
                   />
                 </div>
-                <div class="window-poster headline-poster">
-                  <span class="poster-border" aria-hidden="true"></span>
-                  <span class="poster-print-wear" aria-hidden="true"></span>
-                  <span class="poster-mini">TODAY’S SPECIAL</span>
-                  <h1>Average is<br /><em>easier</em> than ever.</h1>
-                  <span class="poster-bottom">That’s why originality matters more than ever.</span>
-                </div>
                 <div class="window-strip-sign">
                   <svg viewBox="0 0 456 41" preserveAspectRatio="none" role="img" aria-label="Lights · Camera · ATM">
                     <text x="12" y="34" textLength="432" lengthAdjust="spacingAndGlyphs">LIGHTS · CAMERA · ATM</text>
@@ -164,10 +160,17 @@
                 <div class="window-sheen" aria-hidden="true"></div>
               </div>
               <div class="door-frame">
-                <div class="door door-left" aria-hidden="true">
-                  <span class="door-glass"></span
-                  ><span class="door-sticker">Good ideas<br />inside.</span
-                  ><i class="door-handle"></i><span class="door-kick"></span>
+                <div class="door door-left">
+                  <span class="door-glass" aria-hidden="true"></span>
+                  <div class="entrance-invite">
+                    <a class="enter-link" href="#services" data-enter>
+                      Come on in.
+                      <svg class="inline-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <path d="M5 19 19 5M5 5h14v14" />
+                      </svg>
+                    </a>
+                  </div>
+                  <i class="door-handle" aria-hidden="true"></i><span class="door-kick"></span>
                 </div>
                 <div class="door door-right" aria-hidden="true">
                   <span class="door-glass"></span
@@ -178,21 +181,7 @@
               </div>
             </div>
           </div>
-          <div class="entrance-invite">
-            <a class="enter-link" href="#services" data-enter
-              >Come on in.
-              <span aria-hidden="true"
-                ><svg
-                  class="inline-icon"
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                >
-                  <path d="M5 19 19 5M5 5h14v14" /></svg></span></a
-            ><span>SCROLL TO STEP INSIDE</span>
-          </div>
+          <p class="entrance-scroll-hint">SCROLL TO STEP INSIDE</p>
           <div class="street-caption">
             <span
               >SPOKANE, WA

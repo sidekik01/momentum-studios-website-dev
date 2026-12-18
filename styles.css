@@ -4424,3 +4424,29 @@ body:has(dialog[open]) {
 .window-strip-sign text {
   fill:currentColor; font:800 40px "Arial Narrow","Liberation Sans Narrow",Arial,sans-serif;
 }
+
+/* Supplied poster artwork is photographed into each pane, beneath glass wear. */
+.facade-left-window-image {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:contain;
+  clip-path:polygon(12.4% 43%, 37.8% 43%, 37.8% 76.4%, 12.4% 76.4%);
+  pointer-events:none;
+}
+.door-left .entrance-invite {
+  left:50%; top:39%; bottom:auto; width:86%; height:auto; transform:translate(-50%, -50%); gap:0;
+}
+.door-left .enter-link {
+  width:100%; display:flex; align-items:center; justify-content:center; gap:.15em;
+  padding:12% 5%; font-size:1.4cqw; line-height:1.15; pointer-events:auto;
+}
+.door-left .enter-link .inline-icon { width:.9em; height:.9em; }
+.entrance-scroll-hint {
+  position:absolute; left:50%; bottom:55px; transform:translateX(-50%);
+  margin:0; color:var(--paper); font:9px/1.4 var(--mono); letter-spacing:.06em;
+  text-shadow:0 1px 5px #000; white-space:nowrap; z-index:3;
+  opacity:var(--invite-opacity, 1); visibility:var(--invite-visibility, visible);
+  pointer-events:none;
+}
+
+@media (max-width:700px) and (orientation:portrait) {
+  .entrance-scroll-hint { bottom:110px; }
+}
