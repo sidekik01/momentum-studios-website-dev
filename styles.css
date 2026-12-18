@@ -4415,10 +4415,12 @@ body:has(dialog[open]) {
   clip-path:polygon(61.8% 40%, 92% 40%, 92% 78.5%, 61.8% 78.5%);
   pointer-events:none;
 }
+/* Fixed optical insets keep the lettering fitted to the physical vinyl. */
 .window-strip-sign {
-  position:absolute; left:63%; top:42.05%; width:27.3%; height:2.9%;
-  display:flex; align-items:center; justify-content:center;
-  color:#ad2424; font:800 1.42cqw/1 "Arial Narrow","Liberation Sans Narrow",Arial,sans-serif;
-  text-transform:uppercase; letter-spacing:.035em; white-space:nowrap;
-  mix-blend-mode:multiply; opacity:.94; pointer-events:none;
+  position:absolute; left:63.15%; top:41.9%; width:27.1%; height:4.15%;
+  color:#ad2424; mix-blend-mode:multiply; opacity:.94; pointer-events:none;
+}
+.window-strip-sign svg { display:block; width:100%; height:100%; overflow:visible; }
+.window-strip-sign text {
+  fill:currentColor; font:800 40px "Arial Narrow","Liberation Sans Narrow",Arial,sans-serif;
 }
