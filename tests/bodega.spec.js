@@ -250,7 +250,7 @@ test("reduced motion skips the entrance and the service menu works without JavaS
       .locator(".entrance")
       .evaluate((element) => Math.abs(element.offsetHeight - innerHeight) < 2),
   ).toBe(true);
-  await page.getByRole("link", { name: "Come on in" }).click();
+  await page.getByRole("link", { name: "Come in, we're open" }).click();
   await expect(page).toHaveURL(/#services$/);
   expect(
     await page

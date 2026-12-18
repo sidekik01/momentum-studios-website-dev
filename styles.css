@@ -4425,7 +4425,7 @@ body:has(dialog[open]) {
 }
 .door-entry-art { display:block; width:100%; height:auto; }
 .door-left .enter-link::after {
-  content:""; position:absolute; inset:0;
+  content:""; position:absolute; inset:32% 0 0; border-radius:4%;
   background:linear-gradient(112deg,transparent 12%,#f4ecd234 30%,transparent 48%),
     url("/environment/window-wear.svg") center/100% 100%;
   mix-blend-mode:screen; opacity:.05; pointer-events:none;
