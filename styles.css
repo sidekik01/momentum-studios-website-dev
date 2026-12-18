@@ -4415,11 +4415,14 @@ body:has(dialog[open]) {
   clip-path:polygon(61.8% 40%, 92% 40%, 92% 78.5%, 61.8% 78.5%);
   pointer-events:none;
 }
-/* The worn lettering is printed into the photographed strip, not overlaid. */
+/* Original sans lettering, with ink wear over the aged photographic paper. */
 .window-strip-sign {
-  position:absolute; inset:0; width:100%; height:100%; object-fit:contain;
-  clip-path:polygon(62.7% 41.5%, 90.6% 41.5%, 90.6% 46.6%, 62.7% 46.6%);
-  pointer-events:none;
+  position:absolute; left:63.15%; top:41.9%; width:27.1%; height:4.15%;
+  color:#ad2424; mix-blend-mode:multiply; opacity:.94; pointer-events:none;
+}
+.window-strip-sign svg { display:block; width:100%; height:100%; overflow:visible; }
+.window-strip-sign text {
+  fill:currentColor; font:800 40px "Arial Narrow","Liberation Sans Narrow",Arial,sans-serif;
 }
 
 /* Supplied poster artwork is photographed into each pane, beneath glass wear. */
@@ -4429,23 +4432,22 @@ body:has(dialog[open]) {
   pointer-events:none;
 }
 .door-left .entrance-invite {
-  left:50%; top:39%; bottom:auto; width:86%; height:auto; transform:translate(-50%, -50%); gap:0;
+  left:50%; top:39%; bottom:auto; width:94%; height:auto; transform:translate(-50%, -50%); gap:0;
 }
 .door-left .enter-link {
   position:relative; width:100%; display:block; padding:0; line-height:0;
-  background:none; border:0; box-shadow:none; transform:rotate(-1.5deg);
-  filter:drop-shadow(.3px .7px .35px #24241666); pointer-events:auto;
+  background:none; border:0; box-shadow:none; transform:none;
+  filter:none; pointer-events:auto;
 }
 .door-entry-art { display:block; width:100%; height:auto; }
 .door-left .enter-link::after {
   content:""; position:absolute; inset:0;
   background:linear-gradient(112deg,transparent 12%,#f4ecd234 30%,transparent 48%),
     url("/environment/window-wear.svg") center/100% 100%;
-  mix-blend-mode:screen; opacity:.16; pointer-events:none;
+  mix-blend-mode:screen; opacity:.05; pointer-events:none;
 }
 .door-left .enter-link:hover {
-  transform:rotate(-1.5deg); background:none;
-  filter:brightness(1.035) drop-shadow(.3px .7px .35px #24241666);
+  transform:none; background:none; filter:brightness(1.025);
 }
 .entrance-scroll-hint {
   position:absolute; left:50%; bottom:55px; transform:translateX(-50%);
