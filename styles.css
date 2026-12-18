@@ -4451,3 +4451,10 @@ body:has(dialog[open]) {
   clip-path:polygon(17.4% 55.5%, 27.9% 55.5%, 27.9% 76.6%, 17.4% 76.6%);
   pointer-events:none;
 }
+
+/* Chalk writing follows the existing slate face and the board's perspective. */
+.facade-chalkboard-image {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:contain;
+  clip-path:polygon(5.95% 72.95%, 11.65% 72.4%, 13.55% 91.1%, 7.85% 92.25%);
+  pointer-events:none;
+}
