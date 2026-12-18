@@ -179,6 +179,52 @@ test("the pinned entrance uses independent depth and reverses when scrolling bac
   ).toBe(0);
 });
 
+test("returning from the store restores the same complete entrance at every zoom", async ({ page }) => {
+  for (const viewport of [{ width:1440, height:900 }, { width:390, height:844 }]) {
+    await page.setViewportSize(viewport);
+    await page.goto("/");
+    await page.evaluate(() => document.documentElement.style.scrollBehavior = "auto");
+    const move = async progress => {
+      await page.evaluate(p => {
+        const entrance = document.querySelector(".entrance");
+        const stage = document.querySelector(".entrance-sticky");
+        scrollTo(0, entrance.offsetTop + (entrance.offsetHeight - stage.offsetHeight) * p);
+      }, progress);
+      await page.waitForTimeout(80);
+    };
+    const views = new Map();
+    for (const progress of [0, .15, .4, .65, 1]) {
+      await move(progress);
+      views.set(progress, (await page.screenshot({ animations:"disabled" })).toString("base64"));
+    }
+    // Leave the sticky scene entirely, then return through the same positions.
+    await move(3);
+    for (const progress of [1, .65, .4, .15, 0]) {
+      await move(progress);
+      const after = (await page.screenshot({ animations:"disabled" })).toString("base64");
+      const difference = await page.evaluate(async ([before, after]) => {
+        const decode = async base64 => createImageBitmap(await (await fetch(`data:image/png;base64,${base64}`)).blob());
+        const images = await Promise.all([decode(before), decode(after)]);
+        const canvas = document.createElement("canvas");
+        canvas.width = images[0].width; canvas.height = images[0].height;
+        const context = canvas.getContext("2d", { willReadFrequently:true });
+        const pixels = images.map(image => {
+          context.drawImage(image, 0, 0);
+          return context.getImageData(0, 0, canvas.width, canvas.height).data;
+        });
+        let difference = 0;
+        for (let i = 0; i < pixels[0].length; i += 4) {
+          for (let channel = 0; channel < 3; channel++) difference += Math.abs(pixels[0][i + channel] - pixels[1][i + channel]);
+        }
+        images.forEach(image => image.close());
+        return difference / (canvas.width * canvas.height * 3);
+      }, [views.get(progress), after]);
+      // Allow subtle CRT/grain motion, but catch missing or mis-clipped scenery.
+      expect(difference, `${viewport.width}px return at ${progress}`).toBeLessThan(3);
+    }
+  }
+});
+
 test("reduced motion skips the entrance and the service menu works without JavaScript", async ({
   browser,
 }) => {

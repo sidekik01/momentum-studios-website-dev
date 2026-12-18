@@ -185,6 +185,9 @@ button img {
   position: absolute;
   inset: 0;
   transform: translateZ(0);
+  /* Keep clipped artwork in the camera's 3D context when reversing out.
+     Flattening this plane leaves a stale compositor clip after the zoom. */
+  transform-style: preserve-3d;
   backface-visibility: hidden;
   visibility: var(--facade-visibility, visible);
 }
