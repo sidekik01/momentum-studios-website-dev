@@ -473,13 +473,13 @@ button img {
   top: 0;
   width: 50%;
   height: 100%;
-  border: clamp(3px, 0.55vw, 9px) solid #24372d;
-  border-bottom-width: clamp(4px, 0.8vw, 14px);
-  background: #6b907711;
+  --door-edge: clamp(3px, 0.55vw, 9px);
+  --door-bottom: clamp(4px, 0.8vw, 14px);
+  border: var(--door-edge) solid transparent;
+  border-bottom-width: var(--door-bottom);
+  background: none;
   transform-style: preserve-3d;
-  box-shadow:
-    inset 0 0 0 1px #96805d,
-    0 0 2px #000;
+  box-shadow: none;
   backface-visibility: visible;
 }
 .door-left {
@@ -504,7 +504,7 @@ button img {
     #a9c4b514 65%,
     #fcf0ce33 65.5%,
     transparent 69%
-  ), rgb(0 0 0 / 45%);
+  ), rgb(0 0 0 / 25%);
   /* The glass stays in front of the inside-mounted sign, without blocking taps. */
   z-index: 4;
   transform: translateZ(.5px);
@@ -3014,6 +3014,8 @@ body:has(dialog[open]) {
     font-size: 0.6cqw;
   }
   .door {
+    --door-edge: 2px;
+    --door-bottom: 2px;
     border-width: 2px;
   }
   .door-kick {
@@ -4457,7 +4459,11 @@ body:has(dialog[open]) {
   pointer-events:none;
 }
 
-/* Exterior hardware remains ahead of the tinted glass. */
-.door-handle, .door-kick {
+/* Photographic metal and hardware sit outside the live glass and hanging sign. */
+.door-frame-art {
+  position:absolute; left:calc(-1 * var(--door-edge)); top:calc(-1 * var(--door-edge));
+  width:calc(100% + 2 * var(--door-edge));
+  height:calc(100% + var(--door-edge) + var(--door-bottom));
   z-index:5; transform:translateZ(1px); pointer-events:none;
 }
+.door-right .door-frame-art { transform:translateZ(1px) scaleX(-1); }
