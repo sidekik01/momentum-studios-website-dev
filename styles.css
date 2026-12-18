@@ -675,8 +675,9 @@ button img {
   align-items: center;
   flex-direction: column;
   gap: 12px;
-  opacity: var(--invite-opacity, 1);
-  visibility: var(--invite-visibility, visible);
+  /* The mounted sign follows the door; only the scroll cue fades away. */
+  opacity: 1;
+  visibility: inherit;
   z-index: 3;
 }
 .enter-link {
