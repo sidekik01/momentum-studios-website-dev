@@ -2643,7 +2643,7 @@ body:has(dialog[open]) {
 }
 .room-stock {
   position: absolute;
-  inset: auto auto 33.8% 31.5%;
+  inset: auto auto 36.3% 31.5%;
   width: 41%;
   height: 18.5%;
   display: flex;
@@ -2672,25 +2672,21 @@ body:has(dialog[open]) {
 .counter-product::before {
   content: "";
   position: absolute;
-  bottom: 5%;
-  left: 0;
-  width: 100%;
-  height: 5%;
-  background: radial-gradient(
-    ellipse,
-    #111b0dc9 0,
-    #15200d55 38%,
-    transparent 70%
-  );
-  filter: blur(2px);
-  transform: rotate(-7deg);
+  bottom: -0.16cqw;
+  left: 50%;
+  width: 72%;
+  height: 0.32cqw;
+  min-height: 2px;
+  background: radial-gradient(ellipse, #11170dcc 0, #201c1066 38%, transparent 72%);
+  filter: blur(0.04cqw);
+  transform: translateX(-50%);
   z-index: -1;
   pointer-events: none;
 }
 .counter-product-art {
   display: block;
   position: absolute;
-  bottom: calc(-1 * var(--grounding, 0%));
+  bottom: 0;
   left: 50%;
   height: 100%;
   aspect-ratio: 394 / 499;
@@ -2698,31 +2694,45 @@ body:has(dialog[open]) {
   background-size: 400% 200%;
   background-position: calc(var(--column) * 100% / 3) calc(var(--row) * 100%);
   background-repeat: no-repeat;
-  transform: translateX(-50%);
-  filter: brightness(0.96) saturate(0.93) drop-shadow(5px 4px 2px #25201155);
+  /* Align the solid package foot with the shared countertop contact line. */
+  transform: translate(-50%, var(--foot-inset, 0%));
+  filter: brightness(0.96) saturate(0.93) drop-shadow(.4px .6px .5px #25201155);
   transition: filter 0.25s;
   pointer-events: none;
 }
 .counter-product:hover .counter-product-art,
 .counter-product:focus-visible .counter-product-art {
-  filter: brightness(1.05) saturate(1) drop-shadow(5px 4px 2px #25201155);
+  filter: brightness(1.03) saturate(0.97) drop-shadow(.4px .6px .5px #25201155);
 }
 .counter-product-ticket {
   position: absolute;
   left: 50%;
-  bottom: -2%;
+  top: calc(100% + 1cqw);
+  bottom: auto;
   transform: translateX(-50%) rotate(-1deg);
   width: max-content;
-  max-width: 108%;
-  padding: 0.35em 0.5em;
+  max-width: 96%;
+  padding: 0.25em 0.45em;
   border: 1px solid #76654777;
   background: #e9ddb9 url("/environment/poster-paper.webp") center/cover;
   background-blend-mode: multiply;
   color: #203c2d;
-  font: clamp(6px, 0.6vw, 11px)/1.2 var(--mono);
+  font: clamp(6px, 0.52cqw, 10px)/1.2 var(--mono);
   text-align: center;
   box-shadow: 0 1px 1px #1d29163d;
   pointer-events: none;
+}
+.counter-product-ticket::before {
+  content: "";
+  position: absolute;
+  left: 20%; right: 20%; bottom: calc(100% - 1px);
+  height: 0.55cqw;
+  border-left: 1px solid #665238;
+  border-right: 1px solid #665238;
+  box-shadow: 1px 0 #241b1433, inset 1px 0 #cdb17e88;
+}
+.counter-product:nth-child(even) .counter-product-ticket {
+  transform: translateX(-50%) rotate(1deg);
 }
 .counter-product:focus-visible {
   outline-offset: 3px;
@@ -3036,7 +3046,7 @@ body:has(dialog[open]) {
     font-size: 5px;
   }
   .room-stock {
-    inset: auto auto 33.8% 31.5%;
+    inset: auto auto 36.3% 31.5%;
     width: 41%;
     height: 18.5%;
   }
@@ -4045,23 +4055,23 @@ body:has(dialog[open]) {
     max-width: 98%;
     height: auto;
     aspect-ratio: 394 / 499;
-    bottom: -0.5vw;
-    filter: brightness(0.96) saturate(0.93) drop-shadow(1px 1px 1px #25201144);
+    bottom: 0;
+    filter: brightness(0.96) saturate(0.93) drop-shadow(.3px .4px .4px #25201144);
   }
   .room-stock .counter-product::before {
-    left: 15%;
-    bottom: 0;
+    left: 50%;
+    bottom: -1px;
     width: 70%;
-    height: 3px;
-    filter: blur(1px);
-    transform: none;
+    height: 2px;
+    filter: blur(.4px);
+    transform: translateX(-50%);
   }
 }
 @media (max-width: 700px) and (orientation: portrait) {
   /* One edge-to-edge counter row. Trim transparent side gutters, not the packages. */
   .room-stock {
     width: 100vw;
-    bottom: 34%;
+    bottom: 36.3%;
   }
   .room-stock .counter-product-art {
     width: 100%;
@@ -4069,7 +4079,7 @@ body:has(dialog[open]) {
     aspect-ratio: 315.2 / 499;
     background-size: 500% 200%;
     background-position: calc(var(--column) * 31.25% + 3.125%) calc(var(--row) * 100%);
-    bottom: -0.6vw;
+    bottom: 0;
   }
 }
 /* Updated aisle messaging and physical portfolio display. */
@@ -4289,7 +4299,7 @@ body:has(dialog[open]) {
 }
 @media (min-width: 701px) and (max-width: 1000px) and (orientation: portrait) {
   .room-stock { left: 50%; width: 94vw; transform: translateX(-50%); }
-  .room-stock .counter-product-art { width: 100%; height: auto; bottom: -0.5vw; }
+  .room-stock .counter-product-art { width: 100%; height: auto; bottom: 0; }
 }
 
 /* Worn floor under the service shelving, with readable paper notices. */

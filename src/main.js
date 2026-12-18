@@ -89,7 +89,8 @@ if (entrance) {
   // The first viewport starts at the street, with the site header visible.
   const roomStock = document.querySelector(".room-stock");
   const physicalScales = [0.9, 1.01, 1.06, 1.02, 0.98, 0.88, 1];
-  const grounding = [0, 1, 0, -0.5, 1.8, 3, 2.8];
+  // Solid package bases within the 499px-tall sprite cells, excluding padding.
+  const packageFootRows = [467, 462, 462, 472, 464, 464, 458];
   services.forEach((service, index) => {
     const button = document.createElement("button");
     button.type = "button";
@@ -104,7 +105,7 @@ if (entrance) {
     button.style.setProperty("--column", String(index % 4));
     button.style.setProperty("--row", String(Math.floor(index / 4)));
     button.style.setProperty("--physical-scale", String(physicalScales[index]));
-    button.style.setProperty("--grounding", `${grounding[index]}%`);
+    button.style.setProperty("--foot-inset", `${((499 - packageFootRows[index]) / 499 * 100).toFixed(4)}%`);
     const art = document.createElement("span");
     art.className = "counter-product-art";
     art.setAttribute("aria-hidden", "true");
