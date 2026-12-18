@@ -16,6 +16,25 @@
   </head>
   <body>
     <a class="skip-link" href="#services">Skip the entrance</a>
+    <svg class="scene-material-defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="storefront-logo-paint" x="-1%" y="-2%" width="102%" height="104%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency=".06 .35" numOctaves="3" seed="23" result="brushGrain" />
+          <feColorMatrix in="brushGrain" type="luminanceToAlpha" result="pigmentDensity" />
+          <feComponentTransfer in="pigmentDensity" result="paintCoverage">
+            <feFuncA type="table" tableValues=".15 .5 .92 .99 1" />
+          </feComponentTransfer>
+          <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="11" result="fineGrain" />
+          <feColorMatrix in="fineGrain" type="luminanceToAlpha" result="fineWear" />
+          <feComponentTransfer in="fineWear" result="wornPigment">
+            <feFuncA type="table" tableValues=".1 .8 1 1 1" />
+          </feComponentTransfer>
+          <feComposite in="paintCoverage" in2="wornPigment" operator="in" result="paintTexture" />
+          <feComposite in="SourceGraphic" in2="paintTexture" operator="in" result="paintedLogo" />
+          <feDisplacementMap in="paintedLogo" in2="brushGrain" scale=".4" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+    </svg>
     <header class="site-header">
       <a class="brand" href="/" aria-label="Momentum Studios home"
         ><img

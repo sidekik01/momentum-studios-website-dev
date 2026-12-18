@@ -212,6 +212,7 @@ button img {
   );
   pointer-events: none;
 }
+.scene-material-defs { position:absolute; width:0; height:0; overflow:hidden; pointer-events:none; }
 .painted-sign {
   position: absolute;
   left: 11%;
@@ -222,7 +223,8 @@ button img {
   align-items: center;
   justify-content: center;
   transform: rotate(-0.2deg);
-  filter: drop-shadow(1px 2px 0 #8c261755);
+  /* Ink is painted onto the enamel, with no detached cast shadow. */
+  filter: none;
   mix-blend-mode: multiply;
   pointer-events: none;
 }
@@ -231,7 +233,7 @@ button img {
   height: 100%;
   object-fit: contain;
   filter: brightness(0) saturate(100%) invert(18%) sepia(79%) saturate(2480%)
-    hue-rotate(351deg) brightness(86%) contrast(91%);
+    hue-rotate(351deg) brightness(86%) contrast(91%) url(#storefront-logo-paint);
 }
 .window-poster {
   --paper-color: #e8cc39;
