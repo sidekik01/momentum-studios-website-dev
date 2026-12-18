@@ -504,7 +504,11 @@ button img {
     #a9c4b514 65%,
     #fcf0ce33 65.5%,
     transparent 69%
-  );
+  ), rgb(0 0 0 / 45%);
+  /* The glass stays in front of the inside-mounted sign, without blocking taps. */
+  z-index: 4;
+  transform: translateZ(.5px);
+  pointer-events: none;
   box-shadow: inset 0 0 40px #0009;
 }
 .door-kick {
@@ -4416,7 +4420,7 @@ body:has(dialog[open]) {
   pointer-events:none;
 }
 .door-left .entrance-invite {
-  left:50%; top:39%; bottom:auto; width:94%; height:auto; transform:translate(-50%, -50%); gap:0;
+  left:50%; top:39%; bottom:auto; width:70.5%; height:auto; transform:translate(-50%, -50%) translateZ(-.5px); gap:0;
 }
 .door-left .enter-link {
   position:relative; width:100%; display:block; padding:0; line-height:0;
@@ -4424,12 +4428,6 @@ body:has(dialog[open]) {
   filter:none; pointer-events:auto;
 }
 .door-entry-art { display:block; width:100%; height:auto; }
-.door-left .enter-link::after {
-  content:""; position:absolute; inset:32% 0 0; border-radius:4%;
-  background:linear-gradient(112deg,transparent 12%,#f4ecd234 30%,transparent 48%),
-    url("/environment/window-wear.svg") center/100% 100%;
-  mix-blend-mode:screen; opacity:.05; pointer-events:none;
-}
 .door-left .enter-link:hover {
   transform:none; background:none; filter:brightness(1.025);
 }
@@ -4457,4 +4455,9 @@ body:has(dialog[open]) {
   position:absolute; inset:0; width:100%; height:100%; object-fit:contain;
   clip-path:polygon(5.95% 72.95%, 11.65% 72.4%, 13.55% 91.1%, 7.85% 92.25%);
   pointer-events:none;
+}
+
+/* Exterior hardware remains ahead of the tinted glass. */
+.door-handle, .door-kick {
+  z-index:5; transform:translateZ(1px); pointer-events:none;
 }
