@@ -1,0 +1,111 @@
+{
+  "hero-1": {
+    "type": "vimeo",
+    "src": "https://player.vimeo.com/video/1196368527",
+    "poster": null,
+    "alt": "Momentum Studios production 1",
+    "aspectRatio": "4 / 7",
+    "background": true
+  },
+  "hero-2": {
+    "type": "vimeo",
+    "src": "https://player.vimeo.com/video/1196148534",
+    "poster": null,
+    "alt": "Momentum Studios production 2",
+    "aspectRatio": "4 / 7",
+    "background": true
+  },
+  "hero-3": {
+    "type": "vimeo",
+    "src": "https://player.vimeo.com/video/1121221539",
+    "poster": null,
+    "alt": "Momentum Studios production 3",
+    "aspectRatio": "4 / 7",
+    "background": true
+  },
+  "hero-4": {
+    "type": "vimeo",
+    "src": "https://player.vimeo.com/video/1124060312",
+    "poster": null,
+    "alt": "Momentum Studios production 4",
+    "aspectRatio": "4 / 7",
+    "background": true
+  },
+  "work-1": {
+    "type": "vimeo",
+    "src": "https://player.vimeo.com/video/933919894",
+    "poster": null,
+    "alt": "Momentum Studios selected work 1",
+    "aspectRatio": "16 / 9",
+    "background": true
+  },
+  "work-2": {
+    "type": "image",
+    "src": null,
+    "poster": null,
+    "alt": "Momentum Studios selected work 2"
+  },
+  "work-3": {
+    "type": "vimeo",
+    "src": "https://player.vimeo.com/video/933917662",
+    "poster": null,
+    "alt": "Momentum Studios selected work 3",
+    "aspectRatio": "100 / 103",
+    "background": true
+  },
+  "work-4": {
+    "type": "vimeo",
+    "src": "https://player.vimeo.com/video/1196370108",
+    "poster": null,
+    "alt": "Momentum Studios selected work 4",
+    "aspectRatio": "4 / 7",
+    "background": true
+  },
+  "work-5": {
+    "type": "sirv",
+    "src": "https://momentumstudios.sirv.com/Spins/Third%20Brake%20Light/Third%20Brake%20Light.spin",
+    "poster": null,
+    "alt": "Third Brake Light — interactive 360° product view"
+  },
+  "work-6": {
+    "type": "youtube",
+    "src": "https://www.youtube-nocookie.com/embed/c1JAIQffkwk",
+    "poster": null,
+    "alt": "Momentum Studios — Audi R8 Short"
+  },
+  "work-7": {
+    "type": "image",
+    "src": null,
+    "poster": null,
+    "alt": "Momentum Studios selected work 7"
+  },
+  "work-8": {
+    "type": "comparison",
+    "src": "https://images-pw.pixieset.com/elementfield/VMOnYwJ/DSC00814-125acd1b-2500.jpg",
+    "poster": null,
+    "alt": "Toolbox organization — before and after",
+    "before": "https://images-pw.pixieset.com/elementfield/PEwj5GD/DSC00817-a1646278-2500.jpg",
+    "beforeAlt": "Toolbox before organization",
+    "afterAlt": "Toolbox after organization"
+  },
+  "team-jennifer": {
+    "type": "image",
+    "src": null,
+    "alt": "Jennifer — Momentum Studios"
+  },
+  "team-christopher": {
+    "type": "image",
+    "src": null,
+    "alt": "Christopher — Momentum Studios"
+  },
+  "team-brady": {
+    "type": "image",
+    "src": null,
+    "alt": "Brady — Momentum Studios"
+  },
+  "team-jessica": {
+    "type": "image",
+    "src": null,
+    "alt": "Jessica — Momentum Studios"
+  }
+}

@@ -7,6 +7,7 @@ export default defineConfig({
       input: {
         home: fileURLToPath(new URL('./index.html', import.meta.url)),
         services: fileURLToPath(new URL('./services.html', import.meta.url)),
+        clean: fileURLToPath(new URL('./clean/index.html', import.meta.url)),
       },
     },
   },
