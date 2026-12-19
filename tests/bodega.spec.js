@@ -595,7 +595,7 @@ test('Aisle 02 holds full-machine and screen views on mobile and desktop, revers
     await expect(page.locator('.aisle-journey')).toHaveAttribute('data-view', 'full');
     const fullTransform = await page.locator('.aisle-camera').evaluate(el => getComputedStyle(el).transform);
     const fullHeight = await page.locator('#atm-display').evaluate(el => el.getBoundingClientRect().height);
-    await expect(page.locator('#atm-display .inventory-note')).toBeInViewport();
+    await expect(page.locator('#atm-display .inventory-note')).toHaveCount(0);
     const fullFits = await page.locator('.atm-face').evaluate(el => {
       const rect = el.getBoundingClientRect();
       return rect.top >= document.querySelector('.site-header').offsetHeight && rect.bottom <= innerHeight + 1
@@ -633,7 +633,7 @@ test('Aisle 02 holds full-machine and screen views on mobile and desktop, revers
     await expect(page.locator('.aisle-journey')).toHaveAttribute('data-arrived', 'false');
     await page.locator('.aisle-skip').click();
     await expect(page.locator('.aisle-journey')).toHaveAttribute('data-arrived', 'true');
-    await expect(page.locator('#atm-display .inventory-note a')).toBeFocused();
+    await expect(page.locator('#atm-display')).toBeFocused();
     await expect(page.locator('.aisle-journey')).toHaveAttribute('data-view', 'full');
   }
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -661,7 +661,11 @@ test('ATM terminal cycles all content selections with side buttons and keyboard 
       expect(rect.x).toBeGreaterThanOrEqual(0);
       expect(rect.x + rect.width).toBeLessThanOrEqual(width);
     }
+    await expect(page.locator('.atm-welcome')).toBeVisible();
+    await expect(page.locator('.atm-selection')).toBeHidden();
+    await next.click();
     for (let index = 0; index < titles.length; index++) {
+      await expect(page.locator('.atm-welcome')).toBeHidden();
       await expect(page.locator('[data-atm-title]')).toHaveText(titles[index]);
       await expect(page.locator('[data-atm-description]')).not.toBeEmpty();
       const fits = await page.locator('.atm-terminal').evaluate(el => {
@@ -672,12 +676,15 @@ test('ATM terminal cycles all content selections with side buttons and keyboard 
       expect(fits, titles[index]).toBe(true);
       await next.click();
     }
-    await expect(page.locator('[data-atm-title]')).toHaveText(titles[0]);
+    await expect(page.locator('.atm-welcome')).toBeVisible();
+    await expect(page.locator('.atm-selection')).toBeHidden();
     await previous.click();
     await expect(page.locator('[data-atm-title]')).toHaveText(titles.at(-1));
     await previous.press('ArrowRight');
+    await expect(page.locator('.atm-welcome')).toBeVisible();
+    await previous.press('ArrowRight');
     await expect(page.locator('[data-atm-title]')).toHaveText(titles[0]);
     await previous.press('ArrowLeft');
-    await expect(page.locator('[data-atm-title]')).toHaveText(titles.at(-1));
+    await expect(page.locator('.atm-welcome')).toBeVisible();
   }
 });

@@ -647,16 +647,18 @@
             <div class="aisle-camera">
               <div class="aisle-backdrop" aria-hidden="true"></div>
               <div class="aisle-atm-plane">
-          <div class="portfolio-atm" id="atm-display" role="group" aria-label="ATM — Attention. Trust. Momentum. Portfolio display">
+          <div class="portfolio-atm" id="atm-display" tabindex="-1" role="group" aria-label="ATM — Attention. Trust. Momentum. Portfolio display">
             <div class="atm-face">
             <div class="atm-body">
             <img class="atm-cabinet" src="/environment/portfolio-atm.webp" alt="Vintage navy-blue ATM with an illuminated ATM sign: Attention. Trust. Momentum." width="800" height="1067" loading="lazy" />
             <div class="atm-screen">
-              <div class="atm-terminal">
+              <div class="atm-terminal" id="atm-content-selection" aria-live="polite" aria-atomic="true">
+                <div class="atm-welcome">
                 <p class="atm-terminal-heading">Content your entire brand can use.</p>
                 <p class="atm-terminal-question">What would you like to withdraw today.</p>
                 <p class="atm-terminal-hint">Push button left and right to view selections.</p>
-                <div class="atm-selection" id="atm-content-selection" aria-live="polite" aria-atomic="true">
+                </div>
+                <div class="atm-selection" hidden>
                   <p class="atm-selection-number">SELECTION <span data-atm-count>01 / 12</span></p>
                   <h3 data-atm-title>Short-Form Content</h3>
                   <p data-atm-description>Platform-native reels, TikToks, YouTube Shorts, hooks, and cutdowns built for attention.</p>
@@ -670,27 +672,7 @@
             <button class="atm-selection-button atm-selection-next" type="button" aria-label="Next content selection" aria-controls="atm-content-selection"><span aria-hidden="true">▶</span></button>
             </div>
             </div>
-            <div class="inventory-note">
-              <span class="tape" aria-hidden="true"></span
-              ><span class="eyebrow">ASK AT THE COUNTER</span>
-              <h3>We’re not just developing content.<br />We’re building creative systems.</h3>
-              <p>
-                Let’s start with where you’re at, and where you want to be. Then we’ll develop your own secret sauce.
-              </p>
-              <a
-                href="mailto:hello@momentumstudios.us?subject=Show%20me%20your%20work"
-                >Show me the work
-                <svg
-                  class="inline-icon"
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                >
-                  <path d="M5 19 19 5M5 5h14v14" /></svg
-              ></a>
-            </div>
+
           </div>
               </div>
             </div>

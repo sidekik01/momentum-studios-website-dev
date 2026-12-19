@@ -481,12 +481,16 @@ const atmSelections = [
 ];
 const atmTerminal = document.querySelector('.atm-terminal');
 if (atmTerminal) {
-  let selection = 0;
+  let slide = 0;
   const browse = direction => {
-    selection = (selection + direction + atmSelections.length) % atmSelections.length;
-    atmTerminal.querySelector('[data-atm-title]').textContent = atmSelections[selection][0];
-    atmTerminal.querySelector('[data-atm-description]').textContent = atmSelections[selection][1];
-    atmTerminal.querySelector('[data-atm-count]').textContent = `${String(selection + 1).padStart(2, '0')} / ${atmSelections.length}`;
+    slide = (slide + direction + atmSelections.length + 1) % (atmSelections.length + 1);
+    atmTerminal.querySelector('.atm-welcome').hidden = slide !== 0;
+    atmTerminal.querySelector('.atm-selection').hidden = slide === 0;
+    atmTerminal.dataset.slide = String(slide);
+    if (slide === 0) return;
+    atmTerminal.querySelector('[data-atm-title]').textContent = atmSelections[slide - 1][0];
+    atmTerminal.querySelector('[data-atm-description]').textContent = atmSelections[slide - 1][1];
+    atmTerminal.querySelector('[data-atm-count]').textContent = `${String(slide).padStart(2, '0')} / ${atmSelections.length}`;
   };
   document.querySelector('.atm-selection-prev').addEventListener('click', () => browse(-1));
   document.querySelector('.atm-selection-next').addEventListener('click', () => browse(1));
@@ -560,11 +564,10 @@ if (aisleJourney) {
   aisleJourney.querySelector('.aisle-skip').addEventListener('click', event => {
     event.preventDefault();
     showATMView(.41);
-    aisleJourney.querySelector('.inventory-note a').focus({ preventScroll:true });
+    aisleJourney.querySelector('.portfolio-atm').focus({ preventScroll:true });
   });
   aisleJourney.querySelector('.portfolio-atm').addEventListener('focusin', event => {
-    if (event.target.closest('.inventory-note')) showATMView(.41);
-    else if (event.target.closest('.atm-screen, .atm-selection-button')) showATMView(.90);
+    if (event.target.closest('.atm-screen, .atm-selection-button')) showATMView(.90);
   });
   addEventListener('scroll', scheduleAisle, { passive:true });
   addEventListener('resize', scheduleAisle, { passive:true });
