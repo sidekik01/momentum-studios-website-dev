@@ -738,14 +738,17 @@ button img {
   z-index: 5;
 }
 .marquee {
+  position: relative;
   overflow: hidden;
-  background: #fff;
+  background: #d2ccba;
   color: var(--red);
   border-top: 3px solid #b72b23;
   border-bottom: 3px solid #b72b23;
   padding: 13px 0;
 }
+.marquee-surface { position:absolute; inset:0; width:100%; height:100%; opacity:.8; pointer-events:none; }
 .marquee > div {
+  position:relative;
   display:flex;
   width: max-content;
   font: 400 24px/1.2 "Lilita One", sans-serif;
