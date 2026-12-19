@@ -652,9 +652,22 @@
             <div class="atm-body">
             <img class="atm-cabinet" src="/environment/portfolio-atm.webp" alt="Vintage navy-blue ATM with an illuminated ATM sign: Attention. Trust. Momentum." width="800" height="1067" loading="lazy" />
             <div class="atm-screen">
-              <div class="atm-standby"><strong>WORK IN<br />CIRCULATION.</strong><span>PORTFOLIO AVAILABLE ON REQUEST</span></div>
+              <div class="atm-terminal">
+                <p class="atm-terminal-heading">Content your entire brand can use.</p>
+                <p class="atm-terminal-question">What would you like to withdraw today.</p>
+                <p class="atm-terminal-hint">Push button left and right to view selections.</p>
+                <div class="atm-selection" id="atm-content-selection" aria-live="polite" aria-atomic="true">
+                  <p class="atm-selection-number">SELECTION <span data-atm-count>01 / 12</span></p>
+                  <h3 data-atm-title>Short-Form Content</h3>
+                  <p data-atm-description>Platform-native reels, TikToks, YouTube Shorts, hooks, and cutdowns built for attention.</p>
+                </div>
+                <button class="atm-watch-film" type="button" hidden>Play studio film</button>
+              </div>
               <video class="portfolio-video" controls playsinline preload="none" aria-label="Momentum Studios portfolio work" hidden></video>
+              <button class="atm-return" type="button" hidden>Back to selections</button>
             </div>
+            <button class="atm-selection-button atm-selection-prev" type="button" aria-label="Previous content selection" aria-controls="atm-content-selection"><span aria-hidden="true">◀</span></button>
+            <button class="atm-selection-button atm-selection-next" type="button" aria-label="Next content selection" aria-controls="atm-content-selection"><span aria-hidden="true">▶</span></button>
             </div>
             </div>
             <div class="inventory-note">

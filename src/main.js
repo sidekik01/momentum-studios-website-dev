@@ -464,16 +464,62 @@ if (phoneBooth) {
   else renderPhoneBooth();
 }
 
-// Portfolio footage is supplied separately from the studio's hero film.
-const portfolioVideo = document.querySelector(".portfolio-video");
+// An ATM withdrawal is a content selection, never a purchase.
+const atmSelections = [
+  ['Short-Form Content', 'Platform-native reels, TikToks, YouTube Shorts, hooks, and cutdowns built for attention.'],
+  ['Paid Ad Creative', 'Conversion-focused creative for Meta, TikTok, YouTube, and modern ad platforms.'],
+  ['Brand Storytelling', 'Founder stories, campaigns, launches, and cinematic brand films.'],
+  ['Product Photography', 'Studio, lifestyle, ecommerce, and campaign-ready photography systems.'],
+  ['Website Hero Media', 'Premium homepage visuals and motion content designed to increase engagement.'],
+  ['Lifestyle Content', 'Real environments, real usage, and real moments that make brands feel believable.'],
+  ['UGC-Style Creative', 'Native-feeling content that blends into feeds naturally.'],
+  ['Podcast & Interview Content', 'Long-form content repurposed into clips, reels, and authority content.'],
+  ['Before & After Content', 'Transformation-focused edits that drive engagement and conversions.'],
+  ['Campaign Visuals', 'Creative built for launches, promos, product drops, and growth campaigns.'],
+  ['Content Libraries', 'Organized reusable assets your team can pull from continuously.'],
+  ['Creative Direction', 'Strategy, concepts, hooks, scripting, and production planning.'],
+];
+const atmTerminal = document.querySelector('.atm-terminal');
+if (atmTerminal) {
+  let selection = 0;
+  const browse = direction => {
+    selection = (selection + direction + atmSelections.length) % atmSelections.length;
+    atmTerminal.querySelector('[data-atm-title]').textContent = atmSelections[selection][0];
+    atmTerminal.querySelector('[data-atm-description]').textContent = atmSelections[selection][1];
+    atmTerminal.querySelector('[data-atm-count]').textContent = `${String(selection + 1).padStart(2, '0')} / ${atmSelections.length}`;
+  };
+  document.querySelector('.atm-selection-prev').addEventListener('click', () => browse(-1));
+  document.querySelector('.atm-selection-next').addEventListener('click', () => browse(1));
+  document.querySelector('.atm-body').addEventListener('keydown', event => {
+    if (!event.target.closest('.atm-selection-button') || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    browse(event.key === 'ArrowLeft' ? -1 : 1);
+  });
+}
+// Keep supplied portfolio footage available without replacing the selections.
+const portfolioVideo = document.querySelector('.portfolio-video');
 if (portfolioVideo && studioMedia.portfolioVideo) {
   portfolioVideo.src = studioMedia.portfolioVideo;
-  portfolioVideo.hidden = false;
-  document.querySelector(".atm-standby").hidden = true;
+  const playFilm = document.querySelector('.atm-watch-film');
+  const returnToSelections = document.querySelector('.atm-return');
+  playFilm.hidden = false;
+  playFilm.addEventListener('click', () => {
+    atmTerminal.hidden = true;
+    portfolioVideo.hidden = false;
+    returnToSelections.hidden = false;
+    portfolioVideo.focus();
+  });
+  returnToSelections.addEventListener('click', () => {
+    portfolioVideo.pause();
+    portfolioVideo.hidden = true;
+    returnToSelections.hidden = true;
+    atmTerminal.hidden = false;
+    playFilm.focus();
+  });
   new IntersectionObserver(entries => {
     if (!entries[0].isIntersecting) portfolioVideo.pause();
   }).observe(portfolioVideo);
-  document.addEventListener("visibilitychange", () => {
+  document.addEventListener('visibilitychange', () => {
     if (document.hidden) portfolioVideo.pause();
   });
 }
@@ -518,7 +564,7 @@ if (aisleJourney) {
   });
   aisleJourney.querySelector('.portfolio-atm').addEventListener('focusin', event => {
     if (event.target.closest('.inventory-note')) showATMView(.41);
-    else if (event.target.closest('.atm-screen')) showATMView(.90);
+    else if (event.target.closest('.atm-screen, .atm-selection-button')) showATMView(.90);
   });
   addEventListener('scroll', scheduleAisle, { passive:true });
   addEventListener('resize', scheduleAisle, { passive:true });

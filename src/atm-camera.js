@@ -13,7 +13,7 @@ export function computeATMCamera(progress, { width, height, headerHeight }) {
   const targetY = (height + headerHeight) / 2;
   const availableHeight = Math.max(100, height - headerHeight - 48);
   const fullScale = Math.min(availableHeight / machineHeight, width * .94 / machineWidth);
-  const closeScale = Math.max(fullScale, Math.min(availableHeight / (machineHeight * .64), width * 1.30 / machineWidth));
+  const closeScale = Math.max(fullScale, Math.min(availableHeight / (machineHeight * .64), width * 1.19 / machineWidth));
   const full = { scale: fullScale, x: centerX * (1 - fullScale), y: targetY - (machineTop + machineHeight * .5) * fullScale };
   const close = { scale: closeScale, x: centerX * (1 - closeScale), y: targetY - (machineTop + machineHeight * .33) * closeScale };
   let from, to, t, phase;

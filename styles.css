@@ -4384,6 +4384,7 @@ body:has(dialog[open]) {
 /* Fixed ATM and aisle geometry; the shared camera supplies both zooms. */
 .aisle-stage { perspective:none; }
 .aisle-camera {
+  will-change:auto;
   transform-style:flat;
   transform-origin:0 0;
   transform:translate(var(--atm-x, 0px), var(--atm-y, 0px)) scale(var(--atm-zoom, 1));
@@ -4484,3 +4485,42 @@ body:has(dialog[open]) {
   }
   .mobile-door-poster { display:block; width:100%; height:auto; aspect-ratio:4 / 5; overflow:hidden; }
 }
+
+/* Green-phosphor content terminal, inset behind the original ATM bezel. */
+.atm-screen { container-type:inline-size; background:#020b06; box-shadow:inset 0 0 18px #000, 0 0 3px #000; }
+.atm-terminal {
+  position:relative; height:100%; padding:4% 6% 3%; display:flex; flex-direction:column;
+  color:#85f6a9; text-align:center; font-family:var(--mono);
+  background:radial-gradient(ellipse at 50% 42%, #143420 0%, #06190d 65%, #010703 100%);
+  text-shadow:0 0 1px #a2ffc5, 0 0 7px #51e88c55;
+  box-shadow:inset 0 0 5cqw #000b;
+}
+.atm-terminal::after {
+  content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit;
+  background:repeating-linear-gradient(0deg, #0002 0 1px, transparent 1px 3px), linear-gradient(125deg, #e0ffe608, transparent 45%);
+}
+.atm-terminal p, .atm-terminal h3 { margin:0; font-family:inherit; color:inherit; }
+.atm-terminal .atm-terminal-heading { font-size:5cqw; line-height:1.22; font-weight:500; }
+.atm-terminal .atm-terminal-question { margin-top:2cqw; font-size:3.5cqw; line-height:1.3; }
+.atm-terminal .atm-terminal-hint { margin-top:2cqw; font-size:2.4cqw; line-height:1.4; color:#7cce99; }
+.atm-selection { margin-top:auto; padding-top:2cqw; border-top:1px solid #77ed9b55; }
+.atm-terminal .atm-selection-number { font-size:2.6cqw; letter-spacing:.12em; color:#7cce99; }
+.atm-terminal .atm-selection h3 { font-size:5cqw; line-height:1.2; font-weight:500; margin:1.5cqw 0; }
+.atm-terminal [data-atm-description] { font-size:3.1cqw; line-height:1.4; min-height:13.1cqw; }
+.atm-selection-button {
+  position:absolute; top:34.5%; width:5.5%; height:6.5%; z-index:3; padding:0;
+  display:grid; place-items:center; border:1px solid #8d8167; border-radius:13% 22% 22% 13%;
+  color:#32332b; cursor:pointer; font:700 clamp(7px, 1vw, 13px)/1 var(--mono);
+  background:linear-gradient(170deg,#c4b99d,#9d937c 48%,#b8ac91 51%,#86785f);
+  box-shadow:inset 1px 1px 1px #f9eaca99,inset -1px -2px 2px #453e33,1px 3px 3px #000a;
+  text-shadow:0 1px #e6ddc5;
+}
+.atm-selection-button::before { content:""; position:absolute; inset:-8px; }
+.atm-selection-prev { left:21.2%; }
+.atm-selection-next { right:21.2%; border-radius:22% 13% 13% 22%; }
+.atm-selection-button:hover { filter:brightness(1.12); }
+.atm-selection-button:active { box-shadow:inset 1px 2px 3px #332c22,0 1px 1px #0008; }
+.atm-selection-button:focus-visible { outline:2px solid #9affbe; outline-offset:3px; }
+.atm-watch-film, .atm-return { font:3cqw/1.2 var(--mono); color:#a2ffc5; border:1px solid #85f6a977; background:#061b0d; padding:1cqw 2cqw; cursor:pointer; }
+.atm-return { position:absolute; top:2%; right:2%; }
+.atm-terminal[hidden], .atm-watch-film[hidden], .atm-return[hidden] { display:none; }

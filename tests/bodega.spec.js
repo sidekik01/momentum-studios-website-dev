@@ -641,3 +641,43 @@ test('Aisle 02 holds full-machine and screen views on mobile and desktop, revers
   await expect(page.locator('.aisle-journey')).toHaveAttribute('data-arrived', 'true');
   await expect(page.locator('.aisle-skip')).toBeHidden();
 });
+
+test('ATM terminal cycles all content selections with side buttons and keyboard without clipping', async ({ page }) => {
+  const titles = ['Short-Form Content', 'Paid Ad Creative', 'Brand Storytelling', 'Product Photography', 'Website Hero Media', 'Lifestyle Content', 'UGC-Style Creative', 'Podcast & Interview Content', 'Before & After Content', 'Campaign Visuals', 'Content Libraries', 'Creative Direction'];
+  for (const width of [320, 390, 1440]) {
+    await page.setViewportSize({ width, height:900 });
+    await page.goto('/');
+    await page.evaluate(() => {
+      document.documentElement.style.scrollBehavior = 'auto';
+      const journey = document.querySelector('.aisle-journey');
+      const stage = document.querySelector('.aisle-stage');
+      scrollTo(0, journey.getBoundingClientRect().top + scrollY + (journey.offsetHeight - stage.offsetHeight) * .9);
+    });
+    await expect(page.locator('.aisle-journey')).toHaveAttribute('data-view', 'screen');
+    const next = page.getByRole('button', { name:'Next content selection' });
+    const previous = page.getByRole('button', { name:'Previous content selection' });
+    for (const button of [previous, next]) {
+      const rect = await button.boundingBox();
+      expect(rect.x).toBeGreaterThanOrEqual(0);
+      expect(rect.x + rect.width).toBeLessThanOrEqual(width);
+    }
+    for (let index = 0; index < titles.length; index++) {
+      await expect(page.locator('[data-atm-title]')).toHaveText(titles[index]);
+      await expect(page.locator('[data-atm-description]')).not.toBeEmpty();
+      const fits = await page.locator('.atm-terminal').evaluate(el => {
+        const screen = el.getBoundingClientRect();
+        const description = el.querySelector('[data-atm-description]').getBoundingClientRect();
+        return el.scrollHeight <= el.clientHeight + 1 && description.bottom <= screen.bottom + 1;
+      });
+      expect(fits, titles[index]).toBe(true);
+      await next.click();
+    }
+    await expect(page.locator('[data-atm-title]')).toHaveText(titles[0]);
+    await previous.click();
+    await expect(page.locator('[data-atm-title]')).toHaveText(titles.at(-1));
+    await previous.press('ArrowRight');
+    await expect(page.locator('[data-atm-title]')).toHaveText(titles[0]);
+    await previous.press('ArrowLeft');
+    await expect(page.locator('[data-atm-title]')).toHaveText(titles.at(-1));
+  }
+});
