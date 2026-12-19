@@ -4566,23 +4566,29 @@ body:has(dialog[open]) {
 .atm-card[hidden] { display:none; }
 @media (prefers-reduced-motion:reduce) { .atm-insert-prompt { animation:none; opacity:1; } .atm-card { transition:none; } }
 
-/* Supplied studio typography: bodega section headlines and supporting subheads. */
-@font-face { font-family:"Bakery"; src:url('/fonts/bakery.woff') format('woff'); font-style:normal; font-weight:400; font-display:swap; }
-@font-face { font-family:"Cinemate"; src:url('/fonts/cinemate.woff') format('woff'); font-style:normal; font-weight:400; font-display:swap; }
+/* Supplied typography, scoped to the three bodega section introductions. */
+@font-face { font-family:"Flawed"; src:url('/fonts/flawed.woff') format('woff'); font-style:normal; font-weight:400; font-display:swap; }
+@font-face { font-family:"Grift"; src:url('/fonts/grift-regular.woff') format('woff'); font-style:normal; font-weight:400; font-display:swap; }
+@font-face { font-family:"Grift"; src:url('/fonts/grift-bold.woff') format('woff'); font-style:normal; font-weight:700; font-display:swap; }
 #goods-title, #inventory-title, #contact-title {
-  font-family:"Bakery", cursive; font-weight:400; text-transform:none; letter-spacing:0;
-  font-size:clamp(42px, 5.5vw, 78px); line-height:1.15;
+  --section-headline-size:clamp(42px, 5vw, 72px);
+  font-family:"Flawed", sans-serif; font-weight:400; text-transform:none; letter-spacing:0;
+  font-size:var(--section-headline-size); line-height:1.13;
 }
-#inventory-title span, #contact-title span { font:inherit; letter-spacing:inherit; text-transform:none; }
-#goods-title span, .aisle-description, .inventory-heading > p {
-  font-family:"Cinemate", sans-serif; font-weight:400; text-transform:none; letter-spacing:.015em;
+#goods-title { color:var(--green); }
+#inventory-title, #contact-title { color:var(--cream); }
+.inventory-heading { display:block; }
+.inventory-heading > div { max-width:1050px; }
+#inventory-title .inventory-headline-continuation {
+  display:block; font-family:inherit; font-weight:400; color:inherit; text-transform:none;
+  font-size:calc(var(--section-headline-size) - 8px); line-height:1.17; letter-spacing:0; margin-top:.45em;
 }
-#goods-title span { display:block; font-size:.62em; line-height:1.35; margin-top:.45em; }
-.aisle-description, .inventory-heading > p { font-size:clamp(18px, 1.7vw, 23px); line-height:1.45; }
+.aisle-description, .inventory-subline {
+  font-family:"Grift", sans-serif; font-weight:400; text-transform:none; letter-spacing:0;
+  font-size:clamp(17px, 1.5vw, 21px); line-height:1.5;
+}
+.inventory-subline { margin:24px 0 0; color:var(--cream); }
 @media(max-width:700px) {
-  #goods-title, #inventory-title, #contact-title { font-size:42px; }
-}
-@media(min-width:701px) {
-  .inventory-heading > div { flex:0 0 62%; min-width:0; }
-  .inventory-heading > p { flex:1; min-width:0; }
+  #goods-title, #inventory-title, #contact-title { --section-headline-size:38px; }
+  .inventory-subline-break { display:none; }
 }
