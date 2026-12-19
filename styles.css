@@ -752,8 +752,7 @@ button img {
   animation: marquee 225s linear infinite;
 }
 .marquee-group { display:flex; flex-shrink:0; }
-.marquee-repeat { display:inline-flex; align-items:center; gap:1.5em; padding-right:1.5em; flex-shrink:0; white-space:nowrap; }
-.marquee-camera { width:1.4em; height:1.05em; flex-shrink:0; }
+.marquee-repeat { display:inline-flex; align-items:center; padding-right:1.5em; flex-shrink:0; white-space:nowrap; }
 .marquee:hover > div {
   animation-play-state: paused;
 }
