@@ -745,11 +745,15 @@ button img {
   padding: 13px 0;
 }
 .marquee > div {
+  display:flex;
   width: max-content;
   font: 20px var(--display);
   letter-spacing: 0.07em;
-  animation: marquee 45s linear infinite;
+  animation: marquee 225s linear infinite;
 }
+.marquee-group { display:flex; flex-shrink:0; }
+.marquee-repeat { display:inline-flex; align-items:center; gap:1.5em; padding-right:1.5em; flex-shrink:0; white-space:nowrap; }
+.marquee-camera { width:1.4em; height:1.05em; flex-shrink:0; }
 .marquee:hover > div {
   animation-play-state: paused;
 }
