@@ -1,3 +1,4 @@
+@import "@fontsource/lilita-one/latin-400.css";
 @import "@fontsource/knewave/latin-400.css";
 @import "@fontsource/yellowtail/latin-400.css";
 @import "@fontsource/caveat/latin-500.css";
@@ -738,7 +739,7 @@ button img {
 }
 .marquee {
   overflow: hidden;
-  background: var(--yellow);
+  background: #fff;
   color: var(--red);
   border-top: 3px solid #b72b23;
   border-bottom: 3px solid #b72b23;
@@ -747,8 +748,9 @@ button img {
 .marquee > div {
   display:flex;
   width: max-content;
-  font: 20px var(--display);
-  letter-spacing: 0.07em;
+  font: 400 24px/1.2 "Lilita One", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
   animation: marquee 225s linear infinite;
 }
 .marquee-group { display:flex; flex-shrink:0; }
@@ -2044,7 +2046,7 @@ body:has(dialog[open]) {
     padding: 10px 0;
   }
   .marquee > div {
-    font-size: 16px;
+    font-size: 20px;
   }
   .creative-aisle {
     padding: 70px 4% 22px;
