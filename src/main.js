@@ -482,7 +482,63 @@ const atmSelections = [
 const atmTerminal = document.querySelector('.atm-terminal');
 if (atmTerminal) {
   let slide = 0;
+  const machine = document.querySelector('.portfolio-atm');
+  const card = machine.querySelector('.atm-card');
+  const dock = machine.querySelector('.atm-card-dock');
+  const selectors = [...machine.querySelectorAll('.atm-selection-button')];
+  let cardInserted = false;
+  let suppressClick = false;
+  let drag = null;
+  const insertCard = () => {
+    if (dock.dataset.cardState === 'accepting' || cardInserted) return;
+    drag = null;
+    dock.dataset.cardState = 'accepting';
+    card.style.top = `${-card.offsetHeight - 2}px`;
+    card.setAttribute('aria-disabled', 'true');
+    machine.querySelector('#atm-card-status').textContent = 'Taking your card…';
+    setTimeout(() => {
+      cardInserted = true;
+      dock.dataset.cardState = 'inserted';
+      machine.dataset.cardInserted = 'true';
+      selectors.forEach(button => button.disabled = false);
+      machine.querySelector('.atm-insert-prompt').textContent = 'Card inserted';
+      machine.querySelector('.atm-browse-prompt').textContent = '. Push buttons left and right to view selections.';
+      machine.querySelector('#atm-card-status').textContent = 'Card inserted. Content selection buttons are now active.';
+      const hadFocus = document.activeElement === card;
+      card.hidden = true;
+      if (hadFocus) selectors[1].focus({ preventScroll:true });
+    }, motionPreference.matches ? 0 : 800);
+  };
+  card.addEventListener('pointerdown', event => {
+    if (event.button !== 0 || cardInserted || dock.dataset.cardState === 'accepting') return;
+    suppressClick = false;
+    drag = { y:event.clientY, travel:0, rest:dock.clientHeight * .20 };
+    dock.dataset.cardState = 'dragging';
+    card.setPointerCapture(event.pointerId);
+  });
+  card.addEventListener('pointermove', event => {
+    if (!drag) return;
+    const scale = dock.getBoundingClientRect().height / dock.clientHeight;
+    const movement = (drag.y - event.clientY) / scale;
+    drag.travel = Math.max(drag.travel, Math.abs(event.clientY - drag.y));
+    // The reader guides the short edge straight upward; it takes over at halfway.
+    const travelToHalfway = drag.rest + card.offsetHeight * .5;
+    const progress = clamp(movement / travelToHalfway);
+    card.style.top = `${drag.rest - progress * travelToHalfway}px`;
+    if (progress >= 1) insertCard();
+  });
+  const releaseCard = event => {
+    if (!drag) return;
+    suppressClick = drag.travel > 8 || event.type === 'pointercancel';
+    drag = null;
+    dock.dataset.cardState = 'waiting';
+    card.style.top = '20%';
+  };
+  card.addEventListener('pointerup', releaseCard);
+  card.addEventListener('pointercancel', releaseCard);
+  card.addEventListener('click', () => { if (!suppressClick) insertCard(); });
   const browse = direction => {
+    if (!cardInserted) return;
     slide = (slide + direction + atmSelections.length + 1) % (atmSelections.length + 1);
     atmTerminal.querySelector('.atm-welcome').hidden = slide !== 0;
     atmTerminal.querySelector('.atm-selection').hidden = slide === 0;
@@ -567,7 +623,7 @@ if (aisleJourney) {
     aisleJourney.querySelector('.portfolio-atm').focus({ preventScroll:true });
   });
   aisleJourney.querySelector('.portfolio-atm').addEventListener('focusin', event => {
-    if (event.target.closest('.atm-screen, .atm-selection-button')) showATMView(.90);
+    if (event.target.closest('.atm-screen, .atm-selection-button') || event.target.matches('.atm-card:focus-visible')) showATMView(.90);
   });
   addEventListener('scroll', scheduleAisle, { passive:true });
   addEventListener('resize', scheduleAisle, { passive:true });

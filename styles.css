@@ -4536,3 +4536,23 @@ body:has(dialog[open]) {
 .atm-terminal [data-atm-description] { font-size:4.2cqw; line-height:1.5; min-height:0; }
 .atm-terminal .atm-selection-number { font-size:3.2cqw; }
 .atm-welcome[hidden], .atm-selection[hidden] { display:none; }
+
+/* The branded card is a physical key to the content terminal. */
+.atm-insert-prompt { font-weight:700; color:#abffc4; animation:atm-insert-pulse 2.8s ease-in-out infinite; }
+@keyframes atm-insert-pulse { 0%,100% { opacity:.4; } 50% { opacity:1; } }
+.portfolio-atm[data-card-inserted="true"] .atm-insert-prompt { animation:none; opacity:1; }
+.atm-selection-button:disabled { cursor:default; filter:brightness(.72); }
+.atm-card-dock { position:absolute; left:65.5%; top:53.3%; width:8%; height:17%; overflow:hidden; z-index:4; pointer-events:none; }
+.atm-card {
+  position:absolute; left:10%; top:20%; width:80%; aspect-ratio:54 / 85.6; padding:0;
+  border:1px solid #dfc275; border-radius:7%; cursor:grab; touch-action:none; user-select:none; pointer-events:auto;
+  background:repeating-linear-gradient(105deg, transparent 0 3px,#f9e6a013 3px 4px),linear-gradient(115deg,#896320,#dec074 22%,#f2d58c 37%,#b48b36 64%,#e5c774 88%,#9d752a);
+  box-shadow:inset 1px 1px 1px #fff2c488,inset -1px -1px 1px #604413aa,2px 3px 3px #0008;
+  transition:top .75s cubic-bezier(.35,.02,.65,1);
+}
+.atm-card img { position:absolute; left:10%; top:8%; width:43%; height:auto; filter:brightness(0); opacity:.7; pointer-events:none; }
+.atm-card:focus-visible { outline:2px solid #a2ffc5; outline-offset:1px; }
+.atm-card-dock[data-card-state="dragging"] .atm-card { cursor:grabbing; transition:none; }
+.atm-card-dock[data-card-state="accepting"] .atm-card { pointer-events:none; }
+.atm-card[hidden] { display:none; }
+@media (prefers-reduced-motion:reduce) { .atm-insert-prompt { animation:none; opacity:1; } .atm-card { transition:none; } }

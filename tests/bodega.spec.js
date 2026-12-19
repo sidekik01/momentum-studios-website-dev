@@ -647,6 +647,8 @@ test('ATM terminal cycles all content selections with side buttons and keyboard 
   for (const width of [320, 390, 1440]) {
     await page.setViewportSize({ width, height:900 });
     await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page.locator('.aisle-journey')).toHaveAttribute('data-animated', 'true');
     await page.evaluate(() => {
       document.documentElement.style.scrollBehavior = 'auto';
       const journey = document.querySelector('.aisle-journey');
@@ -663,6 +665,36 @@ test('ATM terminal cycles all content selections with side buttons and keyboard 
     }
     await expect(page.locator('.atm-welcome')).toBeVisible();
     await expect(page.locator('.atm-selection')).toBeHidden();
+    const card = page.locator('.atm-card');
+    await expect(next).toBeDisabled();
+    await expect(previous).toBeDisabled();
+    await expect(page.locator('.atm-insert-prompt')).toHaveCSS('animation-name', 'atm-insert-pulse');
+    const cardRect = await card.boundingBox();
+    expect(cardRect.y + cardRect.height).toBeLessThanOrEqual(900);
+    if (width === 390) {
+      // A partial drag must not unlock; the reader takes over only at halfway.
+      await page.mouse.move(cardRect.x + cardRect.width / 2, cardRect.y + cardRect.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(cardRect.x + cardRect.width / 2, cardRect.y + cardRect.height / 4, { steps:5 });
+      await page.mouse.up();
+      await expect(page.locator('.atm-card-dock')).toHaveAttribute('data-card-state', 'waiting');
+      await expect(next).toBeDisabled();
+      await page.waitForTimeout(800);
+      const rest = await card.boundingBox();
+      const slot = await page.locator('.atm-card-dock').boundingBox();
+      await page.mouse.move(rest.x + rest.width / 2, rest.y + rest.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(rest.x + rest.width / 2, slot.y - rest.height * .1, { steps:12 });
+      await page.mouse.up();
+    } else if (width === 1440) {
+      await card.focus();
+      await card.press('Enter');
+    } else {
+      await card.click();
+    }
+    await expect(next).toBeEnabled();
+    await expect(card).toBeHidden();
+    await expect(page.locator('.atm-insert-prompt')).toHaveCSS('animation-name', 'none');
     await next.click();
     for (let index = 0; index < titles.length; index++) {
       await expect(page.locator('.atm-welcome')).toBeHidden();
@@ -687,4 +719,22 @@ test('ATM terminal cycles all content selections with side buttons and keyboard 
     await previous.press('ArrowLeft');
     await expect(page.locator('.atm-welcome')).toBeVisible();
   }
+});
+
+test.describe('ATM touch insertion', () => {
+  test.use({ hasTouch:true });
+  test('a touch tap inserts the card with reduced motion and unlocks browsing', async ({ page }) => {
+    await page.setViewportSize({ width:390, height:844 });
+    await page.emulateMedia({ reducedMotion:'reduce' });
+    await page.goto('/');
+    const card = page.locator('.atm-card');
+    await card.scrollIntoViewIfNeeded();
+    await expect(page.locator('.atm-selection-next')).toBeDisabled();
+    await expect(page.locator('.atm-insert-prompt')).toHaveCSS('animation-name', 'none');
+    await card.tap();
+    await expect(card).toBeHidden();
+    await expect(page.locator('.atm-selection-next')).toBeEnabled();
+    await page.locator('.atm-selection-next').tap();
+    await expect(page.locator('[data-atm-title]')).toHaveText('Short-Form Content');
+  });
 });
