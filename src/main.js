@@ -489,17 +489,16 @@ if (atmTerminal) {
   let cardInserted = false;
   let suppressClick = false;
   let drag = null;
-  // The photographed reader tilts upward to the right; the card lies on its
-  // foreshortened plane and follows that plane as it feeds behind the slot lip.
+  // Keep standard card proportions; the dock supplies the reader's slight tilt.
+  // The uncompressed card feeds behind the photographed slot lip.
   const positionCard = top => {
     card.style.top = `${top}px`;
-    card.style.setProperty('--card-feed-x', `${top * .242}px`);
   };
   const insertCard = () => {
     if (dock.dataset.cardState === 'accepting' || cardInserted) return;
     drag = null;
     dock.dataset.cardState = 'accepting';
-    positionCard(-card.offsetHeight * .62 - 2);
+    positionCard(-card.offsetHeight - 2);
     card.setAttribute('aria-disabled', 'true');
     machine.querySelector('#atm-card-status').textContent = 'Taking your card…';
     setTimeout(() => {
@@ -528,7 +527,7 @@ if (atmTerminal) {
     const movement = (drag.y - event.clientY) / scale;
     drag.travel = Math.max(drag.travel, Math.abs(event.clientY - drag.y));
     // Follow the slanted reader plane; take over at half the projected card length.
-    const travelToHalfway = drag.rest + card.offsetHeight * .62 * .5;
+    const travelToHalfway = drag.rest + card.offsetHeight * .5;
     const progress = clamp(movement / travelToHalfway);
     positionCard(drag.rest - progress * travelToHalfway);
     if (progress >= 1) insertCard();
@@ -539,7 +538,6 @@ if (atmTerminal) {
     drag = null;
     dock.dataset.cardState = 'waiting';
     card.style.top = '20%';
-    card.style.removeProperty('--card-feed-x');
   };
   card.addEventListener('pointerup', releaseCard);
   card.addEventListener('pointercancel', releaseCard);
