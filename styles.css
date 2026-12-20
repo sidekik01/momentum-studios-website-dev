@@ -4559,7 +4559,9 @@ body:has(dialog[open]) {
   transform:none;
   transition:top .75s cubic-bezier(.35,.02,.65,1);
 }
-.atm-card-logo { position:absolute; left:10%; top:8%; width:64%; height:auto; aspect-ratio:1387 / 756; filter:brightness(0); opacity:.95; pointer-events:none; }
+/* Draw the original alpha artwork without a CSS filter compositing surface.
+   Oversampling keeps the tiny card mark sharp through the shared camera zoom. */
+.atm-card-logo { position:absolute; left:10%; top:8%; width:256%; max-width:none; height:auto; aspect-ratio:1387 / 756; transform:scale(.25); transform-origin:0 0; pointer-events:none; }
 .atm-card:focus-visible { outline:2px solid #a2ffc5; outline-offset:1px; }
 .atm-card-dock[data-card-state="dragging"] .atm-card { cursor:grabbing; transition:none; }
 .atm-card-dock[data-card-state="accepting"] .atm-card { pointer-events:none; }

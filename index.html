@@ -702,7 +702,10 @@
             <button class="atm-selection-button atm-selection-next" type="button" disabled aria-label="Next content selection" aria-controls="atm-content-selection"><span aria-hidden="true">▶</span></button>
             <div class="atm-card-dock" data-card-state="waiting">
               <button class="atm-card" type="button" aria-label="Insert gold Momentum card. Drag upward into the card slot, or tap to insert." aria-describedby="atm-card-status">
-                <svg class="atm-card-logo" viewBox="73 93 1387 756" aria-hidden="true" focusable="false"><image href="/brand/momentum-icon.png" width="1533" height="942" /></svg>
+                <svg class="atm-card-logo" viewBox="73 93 1387 756" aria-hidden="true" focusable="false">
+                  <defs><mask id="atm-card-icon-alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="1533" height="942" style="mask-type:alpha"><image href="/brand/momentum-icon.png" width="1533" height="942" /></mask></defs>
+                  <rect x="73" y="93" width="1387" height="756" fill="#1c190f" mask="url(#atm-card-icon-alpha)" />
+                </svg>
               </button>
             </div>
             <span class="sr-only" id="atm-card-status" role="status">Insert the gold card to activate the content selections.</span>
